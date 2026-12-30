@@ -110,8 +110,10 @@
 "statistics.profile" = "Käyttäjäprofiili {0}";
 "statistics.armCleanings" = "Varsien puhdistusten määrä";
 "report.title" = "Huoltoraportti";
-"report.note" = "Kokoaa laitteen tiedot, huoltotiedot, tilastot ja lokin yhteen PDF-tiedostoon, jonka voit lähettää Geberitin huoltoon. Mitään ei lähetetä, ennen kuin jaat tiedoston itse.";
+"report.note" = "Kokoaa laitteen tiedot, huoltotiedot, tilastot ja viat yhteen PDF-tiedostoon, jonka voit lähettää Geberitin huoltoon. Mitään ei lähetetä, ennen kuin jaat tiedoston itse.";
 "report.serial" = "Sisällytä sarjanumero";
+"report.short" = "Lyhyt raportti";
+"report.shortNote" = "Näyttää jokaisen vian vain kerran sekä kertojen määrän ja viimeisimmän ajan. Koko loki ei ole mukana.";
 "report.make" = "Luo raportti";
 "report.share" = "Jaa raportti";
 "demo.title" = "Esittelytila";

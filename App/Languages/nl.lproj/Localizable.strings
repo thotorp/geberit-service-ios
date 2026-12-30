@@ -110,8 +110,10 @@
 "statistics.profile" = "Gebruikersprofiel {0}";
 "statistics.armCleanings" = "Aantal armreinigingen";
 "report.title" = "Servicerapport";
-"report.note" = "Verzamelt apparaatinformatie, onderhoudsgegevens, statistieken en het logboek in één PDF-bestand dat je naar de Geberit-service kunt sturen. Er wordt niets verstuurd voordat je het bestand zelf deelt.";
+"report.note" = "Verzamelt apparaatinformatie, onderhoudsgegevens, statistieken en storingen in één PDF-bestand dat je naar de Geberit-service kunt sturen. Er wordt niets verstuurd voordat je het bestand zelf deelt.";
 "report.serial" = "Serienummer opnemen";
+"report.short" = "Kort rapport";
+"report.shortNote" = "Toont elke storing maar één keer, met het aantal keer en het laatste tijdstip. Het volledige logboek zit er niet bij.";
 "report.make" = "Maak het rapport";
 "report.share" = "Deel het rapport";
 "demo.title" = "Demomodus";

@@ -110,8 +110,10 @@
 "statistics.profile" = "User profile {0}";
 "statistics.armCleanings" = "Number of arm cleanings";
 "report.title" = "Service report";
-"report.note" = "Collects device information, maintenance data, statistics and the log in one PDF file that you can send to Geberit service. Nothing is sent before you share it yourself.";
+"report.note" = "Collects device information, maintenance data, statistics and faults in one PDF file that you can send to Geberit service. Nothing is sent before you share it yourself.";
 "report.serial" = "Include the serial number";
+"report.short" = "Short report";
+"report.shortNote" = "Shows each fault only once, with the number of times and when it last occurred. The full log is left out.";
 "report.make" = "Make the report";
 "report.share" = "Share the report";
 "demo.title" = "Demonstration mode";

@@ -73,8 +73,9 @@ Settings, maintenance step by step, and the other pages:
   New faults are marked until you have seen them
 - **Settings**: showers, dryer, orientation light, odour extraction, lid and seat heating, for the
   basic profile and for each of the user profiles 1 to 4
-- **Service report**: device information, maintenance data, statistics and the log in one PDF. The
-  serial number is only in it if you choose so
+- **Service report**: device information, maintenance data, statistics and the log in one PDF. A
+  short report shows each fault only once and leaves out the log. The serial number is only in it if
+  you choose so
 - **Backup**: saves these settings in a file on the phone, including user profiles 1 to 4, and
   can put them back. It never touches the serial number, dates or counters
 - **Guides**: opens Geberit's own manuals, in the language of the phone where there is one

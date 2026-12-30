@@ -110,8 +110,10 @@
 "statistics.profile" = "Brugerprofil {0}";
 "statistics.armCleanings" = "Antal armrengøringer";
 "report.title" = "Servicerapport";
-"report.note" = "Samler enhedsoplysninger, vedligeholdelsesdata, statistik og loggen i én PDF-fil, som du kan sende til Geberit-service. Intet bliver sendt, før du selv deler filen.";
+"report.note" = "Samler enhedsoplysninger, vedligeholdelsesdata, statistik og fejl i én PDF-fil, som du kan sende til Geberit-service. Intet bliver sendt, før du selv deler filen.";
 "report.serial" = "Tag serienummeret med";
+"report.short" = "Kort rapport";
+"report.shortNote" = "Viser hver fejl kun én gang, med antal og seneste tidspunkt. Hele loggen er ikke med.";
 "report.make" = "Lav rapporten";
 "report.share" = "Del rapporten";
 "demo.title" = "Demotilstand";

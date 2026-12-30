@@ -110,8 +110,10 @@
 "statistics.profile" = "{0}. felhasználói profil";
 "statistics.armCleanings" = "Kartisztítások száma";
 "report.title" = "Szervizjelentés";
-"report.note" = "Egyetlen PDF-fájlba gyűjti a készülékadatokat, a karbantartási adatokat, a statisztikát és a naplót. A fájlt elküldheti a Geberit szerviznek. Semmi nem kerül elküldésre, amíg Ön meg nem osztja a fájlt.";
+"report.note" = "Egyetlen PDF-fájlba gyűjti a készülékadatokat, a karbantartási adatokat, a statisztikát és a hibákat. A fájlt elküldheti a Geberit szerviznek. Semmi nem kerül elküldésre, amíg Ön meg nem osztja a fájlt.";
 "report.serial" = "Sorozatszám feltüntetése";
+"report.short" = "Rövid jelentés";
+"report.shortNote" = "Minden hibát csak egyszer mutat, az előfordulások számával és a legutóbbi időponttal. A teljes napló nincs benne.";
 "report.make" = "Jelentés készítése";
 "report.share" = "Jelentés megosztása";
 "demo.title" = "Bemutató mód";

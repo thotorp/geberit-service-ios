@@ -110,8 +110,10 @@
 "statistics.profile" = "사용자 프로필 {0}";
 "statistics.armCleanings" = "노즐 청소 횟수";
 "report.title" = "서비스 보고서";
-"report.note" = "기기 정보, 유지관리 데이터, 통계, 로그를 Geberit 서비스에 보낼 수 있는 PDF 파일 하나로 모읍니다. 직접 공유하기 전에는 아무것도 전송되지 않습니다.";
+"report.note" = "기기 정보, 유지관리 데이터, 통계, 결함을 Geberit 서비스에 보낼 수 있는 PDF 파일 하나로 모읍니다. 직접 공유하기 전에는 아무것도 전송되지 않습니다.";
 "report.serial" = "일련번호 포함";
+"report.short" = "짧은 보고서";
+"report.shortNote" = "각 결함을 횟수 및 마지막 시각과 함께 한 번만 표시합니다. 전체 로그는 포함되지 않습니다.";
 "report.make" = "보고서 만들기";
 "report.share" = "보고서 공유";
 "demo.title" = "시연 모드";

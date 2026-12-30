@@ -110,8 +110,10 @@
 "statistics.profile" = "Kullanıcı profili {0}";
 "statistics.armCleanings" = "Kol temizleme sayısı";
 "report.title" = "Servis raporu";
-"report.note" = "Aygıt bilgilerini, bakım verilerini, istatistikleri ve günlüğü, Geberit servisine gönderebileceğiniz tek bir PDF dosyasında toplar. Siz paylaşmadan hiçbir şey gönderilmez.";
+"report.note" = "Aygıt bilgilerini, bakım verilerini, istatistikleri ve arızaları, Geberit servisine gönderebileceğiniz tek bir PDF dosyasında toplar. Siz paylaşmadan hiçbir şey gönderilmez.";
 "report.serial" = "Seri numarasını ekle";
+"report.short" = "Kısa rapor";
+"report.shortNote" = "Her arızayı yalnızca bir kez, tekrar sayısı ve son görülme zamanıyla gösterir. Günlüğün tamamı eklenmez.";
 "report.make" = "Raporu oluştur";
 "report.share" = "Raporu paylaş";
 "demo.title" = "Tanıtım modu";

@@ -23,7 +23,7 @@ struct ExampleView: View {
         case "lid": LidView()
         case "armpos": ArmPositionView()
         case "remote": RemoteView()
-        case "report", "report-long": ReportView()
+        case "report", "report-long", "report-short": ReportView()
         case "filter": FilterView()
         case "backup": BackupView()
         case "statistics": StatisticsView()

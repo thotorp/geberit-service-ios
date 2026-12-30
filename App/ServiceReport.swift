@@ -12,26 +12,34 @@ struct ServiceReport {
 
     let store: ToiletStore
     let hasSerialNumber: Bool
+    /// Each fault once, without the log.
+    let isShort: Bool
 
     /// Writes the file in the folder iOS empties by itself.
     func file() throws -> URL {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "yyyy-MM-dd"
-        let url = URL.temporaryDirectory.appending(path: "geberit-service-report-\(formatter.string(from: Date())).pdf")
+        let name = isShort ? "geberit-service-report-short" : "geberit-service-report"
+        let url = URL.temporaryDirectory.appending(path: "\(name)-\(formatter.string(from: Date())).pdf")
         try pdf().write(to: url, options: .atomic)
         return url
     }
 
     private var parts: [Part] {
-        [
-            Part(title: tr("home.info"), lines: device),
+        let information = Part(title: tr("home.info"), lines: device)
+        let use = [
             Part(title: tr("home.data"), lines: maintenance),
-            Part(title: tr("statistics.title"), lines: statistics),
-            Part(title: tr("faults.codes"), lines: faults),
-            Part(title: tr("faults.log"), lines: log)
+            Part(title: tr("statistics.title"), lines: statistics)
         ]
-        .filter { !$0.lines.isEmpty }
+        // The faults are what the short report is for, so there they come first.
+        let all = isShort
+            ? [information, Part(title: tr("faults.codes"), lines: shortFaults)] + use
+            : [information] + use + [
+                Part(title: tr("faults.codes"), lines: faults),
+                Part(title: tr("faults.log"), lines: log)
+            ]
+        return all.filter { !$0.lines.isEmpty }
     }
 
     private func line(_ title: String, _ value: String?) -> [String] { value.map { ["\(title): \($0)"] } ?? [] }
@@ -86,6 +94,13 @@ struct ServiceReport {
             + lines(CounterLine.time)
     }
 
+    /// What otherwise stands first in the log must be said here when there is no log.
+    private var shortFaults: [String] {
+        guard store.errors.value != nil else { return [] }
+        if faults.isEmpty { return [tr("faults.none")] }
+        return (store.clockNote.map { [$0] } ?? []) + faults
+    }
+
     /// Each code once, with how often and when last. All the times are in the log below.
     private var faults: [String] {
         ErrorSummary.list(store.correctedErrors).map {
@@ -134,7 +149,7 @@ struct ServiceReport {
             all.append(Paragraph(text: text, height: height.rounded(.up), spaceBefore: before, isHeading: isHeading))
         }
         add("Geberit AquaClean \(Texts.model(store.model))", .boldSystemFont(ofSize: 20))
-        add("\(tr("report.title")), \(Texts.moment(Date()))", .systemFont(ofSize: 11))
+        add("\(tr(isShort ? "report.short" : "report.title")), \(Texts.moment(Date()))", .systemFont(ofSize: 11))
         for part in parts {
             add(part.title, .boldSystemFont(ofSize: 14), before: 16, isHeading: true)
             for line in part.lines { add(line, .systemFont(ofSize: 11)) }

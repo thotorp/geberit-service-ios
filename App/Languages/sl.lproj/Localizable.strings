@@ -110,8 +110,10 @@
 "statistics.profile" = "Uporabniški profil {0}";
 "statistics.armCleanings" = "Število čiščenj ročic";
 "report.title" = "Servisno poročilo";
-"report.note" = "Zbere podatke o napravi, podatke o vzdrževanju, statistiko in dnevnik v eni datoteki PDF, ki jo lahko pošljete Geberitovemu servisu. Nič se ne pošlje, dokler datoteke sami ne delite.";
+"report.note" = "Zbere podatke o napravi, podatke o vzdrževanju, statistiko in napake v eni datoteki PDF, ki jo lahko pošljete Geberitovemu servisu. Nič se ne pošlje, dokler datoteke sami ne delite.";
 "report.serial" = "Vključi serijsko številko";
+"report.short" = "Kratko poročilo";
+"report.shortNote" = "Vsako napako pokaže samo enkrat, s številom pojavitev in časom zadnje. Celoten dnevnik ni vključen.";
 "report.make" = "Ustvari poročilo";
 "report.share" = "Deli poročilo";
 "demo.title" = "Predstavitveni način";

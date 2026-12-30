@@ -1071,7 +1071,7 @@ extension ToiletStore {
         ])
         durations = Example.durations
         measuredSecondsAhead = 0
-        if page == "report-long" {
+        if page == "report-long" || page == "report-short" {
             errors = .value(Example.manyFaults)
             measuredSecondsAhead = 1500
         }

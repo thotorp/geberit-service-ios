@@ -110,8 +110,10 @@
 "statistics.profile" = "用户配置文件 {0}";
 "statistics.armCleanings" = "喷淋臂和烘干臂清洁次数";
 "report.title" = "服务报告";
-"report.note" = "将设备信息、维护数据、统计和日志汇总到一个 PDF 文件中，你可以将其发送给 Geberit 售后服务。在你自行共享之前，不会发送任何内容。";
+"report.note" = "将设备信息、维护数据、统计和故障汇总到一个 PDF 文件中，你可以将其发送给 Geberit 售后服务。在你自行共享之前，不会发送任何内容。";
 "report.serial" = "包含序列号";
+"report.short" = "简短报告";
+"report.shortNote" = "每个故障只显示一次，并附上次数和最近一次的时间。不包含完整日志。";
 "report.make" = "生成报告";
 "report.share" = "共享报告";
 "demo.title" = "演示模式";

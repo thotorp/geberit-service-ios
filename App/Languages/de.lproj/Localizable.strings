@@ -110,8 +110,10 @@
 "statistics.profile" = "Benutzerprofil {0}";
 "statistics.armCleanings" = "Anzahl Armreinigungen";
 "report.title" = "Servicebericht";
-"report.note" = "Fasst Geräteinformationen, Wartungsdaten, Statistik und das Protokoll in einer PDF-Datei zusammen, die du an den Geberit-Service senden kannst. Es wird nichts gesendet, bevor du die Datei selbst teilst.";
+"report.note" = "Fasst Geräteinformationen, Wartungsdaten, Statistik und Fehler in einer PDF-Datei zusammen, die du an den Geberit-Service senden kannst. Es wird nichts gesendet, bevor du die Datei selbst teilst.";
 "report.serial" = "Seriennummer einschließen";
+"report.short" = "Kurzer Bericht";
+"report.shortNote" = "Zeigt jeden Fehler nur einmal, mit Anzahl und letztem Zeitpunkt. Das vollständige Protokoll ist nicht enthalten.";
 "report.make" = "Bericht erstellen";
 "report.share" = "Bericht teilen";
 "demo.title" = "Vorführmodus";

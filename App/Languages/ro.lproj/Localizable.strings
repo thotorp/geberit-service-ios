@@ -110,8 +110,10 @@
 "statistics.profile" = "Profil de utilizator {0}";
 "statistics.armCleanings" = "Număr de curățări ale brațelor";
 "report.title" = "Raport de service";
-"report.note" = "Adună informațiile despre dispozitiv, datele de întreținere, statisticile și jurnalul într-un fișier PDF pe care îl puteți trimite service-ului Geberit. Nu se trimite nimic înainte să îl partajați dumneavoastră.";
+"report.note" = "Adună informațiile despre dispozitiv, datele de întreținere, statisticile și erorile într-un fișier PDF pe care îl puteți trimite service-ului Geberit. Nu se trimite nimic înainte să îl partajați dumneavoastră.";
 "report.serial" = "Includeți numărul de serie";
+"report.short" = "Raport scurt";
+"report.shortNote" = "Arată fiecare eroare o singură dată, cu numărul de apariții și ultima dată. Jurnalul complet nu este inclus.";
 "report.make" = "Creați raportul";
 "report.share" = "Partajați raportul";
 "demo.title" = "Mod demonstrativ";

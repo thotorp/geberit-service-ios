@@ -110,8 +110,10 @@
 "statistics.profile" = "用戶設定檔 {0}";
 "statistics.armCleanings" = "噴水臂和烘乾臂清潔次數";
 "report.title" = "服務報告";
-"report.note" = "將裝置資料、維護資料、統計資料和記錄整合成一個 PDF 檔案，你可以將其傳送給 Geberit 維修服務。在你自行分享之前，不會傳送任何內容。";
+"report.note" = "將裝置資料、維護資料、統計資料和故障整合成一個 PDF 檔案，你可以將其傳送給 Geberit 維修服務。在你自行分享之前，不會傳送任何內容。";
 "report.serial" = "包含序號";
+"report.short" = "簡短報告";
+"report.shortNote" = "每個故障只顯示一次，並附上次數和最近一次的時間。不包含完整記錄。";
 "report.make" = "製作報告";
 "report.share" = "分享報告";
 "demo.title" = "示範模式";

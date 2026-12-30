@@ -110,8 +110,10 @@
 "statistics.profile" = "Perfil d’usuari {0}";
 "statistics.armCleanings" = "Nombre de neteges dels braços";
 "report.title" = "Informe de servei";
-"report.note" = "Recull la informació del dispositiu, les dades de manteniment, les estadístiques i el registre en un sol fitxer PDF que pots enviar al servei tècnic de Geberit. No s’envia res fins que tu mateix comparteixes el fitxer.";
+"report.note" = "Recull la informació del dispositiu, les dades de manteniment, les estadístiques i les avaries en un sol fitxer PDF que pots enviar al servei tècnic de Geberit. No s’envia res fins que tu mateix comparteixes el fitxer.";
 "report.serial" = "Inclou el número de sèrie";
+"report.short" = "Informe breu";
+"report.shortNote" = "Mostra cada avaria una sola vegada, amb el nombre de vegades i l’última data. El registre complet no s’hi inclou.";
 "report.make" = "Crea l’informe";
 "report.share" = "Comparteix l’informe";
 "demo.title" = "Mode de demostració";

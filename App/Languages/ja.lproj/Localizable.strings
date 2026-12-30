@@ -110,8 +110,10 @@
 "statistics.profile" = "ユーザープロファイル{0}";
 "statistics.armCleanings" = "アーム掃除の回数";
 "report.title" = "サービスレポート";
-"report.note" = "機器情報、メンテナンスデータ、統計、ログを1つのPDFファイルにまとめます。このファイルはGeberitのサービスに送ることができます。自分で共有するまで、何も送信されません。";
+"report.note" = "機器情報、メンテナンスデータ、統計、エラーを1つのPDFファイルにまとめます。このファイルはGeberitのサービスに送ることができます。自分で共有するまで、何も送信されません。";
 "report.serial" = "シリアル番号を含める";
+"report.short" = "簡易レポート";
+"report.shortNote" = "各エラーを1回だけ、回数と最終日時とともに表示します。ログ全体は含まれません。";
 "report.make" = "レポートを作成";
 "report.share" = "レポートを共有";
 "demo.title" = "デモモード";

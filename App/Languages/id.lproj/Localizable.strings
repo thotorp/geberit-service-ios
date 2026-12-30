@@ -110,8 +110,10 @@
 "statistics.profile" = "Profil pengguna {0}";
 "statistics.armCleanings" = "Jumlah pembersihan lengan";
 "report.title" = "Laporan servis";
-"report.note" = "Mengumpulkan informasi perangkat, data perawatan, statistik, dan log dalam satu file PDF yang dapat Anda kirim ke servis Geberit. Tidak ada yang dikirim sebelum Anda sendiri membagikannya.";
+"report.note" = "Mengumpulkan informasi perangkat, data perawatan, statistik, dan gangguan dalam satu file PDF yang dapat Anda kirim ke servis Geberit. Tidak ada yang dikirim sebelum Anda sendiri membagikannya.";
 "report.serial" = "Sertakan nomor seri";
+"report.short" = "Laporan singkat";
+"report.shortNote" = "Menampilkan setiap gangguan hanya sekali, dengan jumlah kejadian dan waktu terakhir. Log lengkap tidak disertakan.";
 "report.make" = "Buat laporan";
 "report.share" = "Bagikan laporan";
 "demo.title" = "Mode demonstrasi";

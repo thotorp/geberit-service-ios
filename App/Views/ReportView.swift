@@ -3,6 +3,7 @@ import SwiftUI
 
 struct ReportView: View {
     @EnvironmentObject private var store: ToiletStore
+    @State private var isShort = Example.page == "report-short"
     @State private var hasSerialNumber = false
     @State private var isMaking = false
     @State private var file: URL?
@@ -10,6 +11,11 @@ struct ReportView: View {
 
     var body: some View {
         List {
+            Section {
+                Toggle(tr("report.short"), isOn: $isShort).disabled(isMaking)
+            } footer: {
+                Text(tr("report.shortNote"))
+            }
             Section {
                 Toggle(tr("report.serial"), isOn: $hasSerialNumber).disabled(isMaking)
                 if let file {
@@ -28,6 +34,7 @@ struct ReportView: View {
         .navigationTitle(tr("report.title"))
         .navigationBarTitleDisplayMode(.inline)
         .keepsScreenOn()
+        .onChange(of: isShort) { file = nil }
         .onChange(of: hasSerialNumber) { file = nil }
         .task { if Example.isShown { await make() } }
         .message($message)
@@ -41,7 +48,7 @@ struct ReportView: View {
             return
         }
         do {
-            file = try ServiceReport(store: store, hasSerialNumber: hasSerialNumber).file()
+            file = try ServiceReport(store: store, hasSerialNumber: hasSerialNumber, isShort: isShort).file()
         } catch {
             message = tr("backup.fileFailed")
         }

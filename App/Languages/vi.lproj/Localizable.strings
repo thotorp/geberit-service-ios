@@ -110,8 +110,10 @@
 "statistics.profile" = "Hồ sơ người dùng {0}";
 "statistics.armCleanings" = "Số lần vệ sinh thanh rửa và thanh sấy";
 "report.title" = "Báo cáo dịch vụ";
-"report.note" = "Tập hợp thông tin thiết bị, dữ liệu bảo dưỡng, thống kê và nhật ký vào một tệp PDF mà bạn có thể gửi cho dịch vụ Geberit. Không có gì được gửi đi trước khi bạn tự chia sẻ.";
+"report.note" = "Tập hợp thông tin thiết bị, dữ liệu bảo dưỡng, thống kê và lỗi vào một tệp PDF mà bạn có thể gửi cho dịch vụ Geberit. Không có gì được gửi đi trước khi bạn tự chia sẻ.";
 "report.serial" = "Kèm theo số sê-ri";
+"report.short" = "Báo cáo ngắn";
+"report.shortNote" = "Chỉ hiển thị mỗi lỗi một lần, kèm số lần và thời điểm gần nhất. Không kèm nhật ký đầy đủ.";
 "report.make" = "Tạo báo cáo";
 "report.share" = "Chia sẻ báo cáo";
 "demo.title" = "Chế độ trình diễn";

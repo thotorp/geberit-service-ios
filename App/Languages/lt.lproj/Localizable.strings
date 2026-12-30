@@ -110,8 +110,10 @@
 "statistics.profile" = "Naudotojo profilis {0}";
 "statistics.armCleanings" = "Svirčių valymų skaičius";
 "report.title" = "Serviso ataskaita";
-"report.note" = "Surenka įrenginio informaciją, priežiūros duomenis, statistiką ir žurnalą į vieną PDF failą, kurį galite nusiųsti „Geberit“ servisui. Niekas nesiunčiama, kol patys nepasidalijate failu.";
+"report.note" = "Surenka įrenginio informaciją, priežiūros duomenis, statistiką ir gedimus į vieną PDF failą, kurį galite nusiųsti „Geberit“ servisui. Niekas nesiunčiama, kol patys nepasidalijate failu.";
 "report.serial" = "Įtraukti serijos numerį";
+"report.short" = "Trumpa ataskaita";
+"report.shortNote" = "Kiekvieną gedimą rodo tik vieną kartą, su kartų skaičiumi ir paskutinio karto laiku. Visas žurnalas neįtraukiamas.";
 "report.make" = "Kurti ataskaitą";
 "report.share" = "Bendrinti ataskaitą";
 "demo.title" = "Demonstracinis režimas";

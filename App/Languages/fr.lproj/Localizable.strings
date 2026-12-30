@@ -110,8 +110,10 @@
 "statistics.profile" = "Profil utilisateur {0}";
 "statistics.armCleanings" = "Nombre de nettoyages des bras";
 "report.title" = "Rapport de service";
-"report.note" = "Rassemble les informations sur l'appareil, les données d'entretien, les statistiques et le journal dans un seul fichier PDF que vous pouvez envoyer au service Geberit. Rien n'est envoyé tant que vous ne partagez pas vous-même le fichier.";
+"report.note" = "Rassemble les informations sur l'appareil, les données d'entretien, les statistiques et les pannes dans un seul fichier PDF que vous pouvez envoyer au service Geberit. Rien n'est envoyé tant que vous ne partagez pas vous-même le fichier.";
 "report.serial" = "Inclure le numéro de série";
+"report.short" = "Rapport court";
+"report.shortNote" = "Affiche chaque panne une seule fois, avec le nombre de fois et la dernière date. Le journal complet n'est pas inclus.";
 "report.make" = "Créer le rapport";
 "report.share" = "Partager le rapport";
 "demo.title" = "Mode démonstration";

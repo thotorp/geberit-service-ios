@@ -110,8 +110,10 @@
 "statistics.profile" = "Uživatelský profil {0}";
 "statistics.armCleanings" = "Počet čištění ramen";
 "report.title" = "Servisní zpráva";
-"report.note" = "Shrne informace o zařízení, údaje o údržbě, statistiky a protokol do jednoho souboru PDF, který můžete poslat servisu Geberit. Nic se neodešle, dokud soubor sami nesdílíte.";
+"report.note" = "Shrne informace o zařízení, údaje o údržbě, statistiky a závady do jednoho souboru PDF, který můžete poslat servisu Geberit. Nic se neodešle, dokud soubor sami nesdílíte.";
 "report.serial" = "Zahrnout sériové číslo";
+"report.short" = "Stručná zpráva";
+"report.shortNote" = "Každou závadu ukáže jen jednou, s počtem výskytů a časem posledního z nich. Úplný protokol není zahrnut.";
 "report.make" = "Vytvořit zprávu";
 "report.share" = "Sdílet zprávu";
 "demo.title" = "Předváděcí režim";

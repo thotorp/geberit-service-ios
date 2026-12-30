@@ -1,3 +1,5 @@
+New in 0.3.2: **Short report**, a switch on the page Service report. It shows each fault only once, with the number of times and when it last occurred, and leaves out the full log.
+
 New in 0.3.1: the app no longer says that a bridge has to be switched off first. Only a proxy has to be off.
 
 New in 0.3.0:
