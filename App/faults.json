@@ -1,0 +1,1052 @@
+{
+ "codes": {
+  "0100": [
+   ["help.c11", "help.a34"]
+  ],
+  "0101": [
+   ["help.c11", "help.a34"]
+  ],
+  "0108": [
+   ["help.c4", "help.a20"],
+   ["help.c31", "help.a21"],
+   ["help.c33", "help.a22"],
+   ["help.c6", "help.a32"]
+  ],
+  "0109": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c24", "help.a9"],
+   ["help.c25", "help.a10"]
+  ],
+  "010A": [
+   ["help.c25", "help.a10"]
+  ],
+  "010B": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c24", "help.a9"],
+   ["help.c25", "help.a10"]
+  ],
+  "010C": [
+   ["help.c25", "help.a10"]
+  ],
+  "010D": [
+   ["help.c25", "help.a10"]
+  ],
+  "010E": [
+   ["help.c25", "help.a10"]
+  ],
+  "010F": [
+   ["help.c25", "help.a31"]
+  ],
+  "0110": [
+   ["help.c25", "help.a31"]
+  ],
+  "0111": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c25", "help.a10"]
+  ],
+  "0128": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c25", "help.a10"]
+  ],
+  "0129": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c25", "help.a10"]
+  ],
+  "012A": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c14", "help.a6"]
+  ],
+  "012B": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c25", "help.a10"]
+  ],
+  "012C": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c25", "help.a10"]
+  ],
+  "012D": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c25", "help.a10"]
+  ],
+  "012E": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c25", "help.a10"]
+  ],
+  "012F": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c25", "help.a10"]
+  ],
+  "0130": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c25", "help.a10"]
+  ],
+  "0131": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c25", "help.a10"]
+  ],
+  "0132": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c25", "help.a10"]
+  ],
+  "0133": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c25", "help.a10"]
+  ],
+  "0134": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c25", "help.a10"]
+  ],
+  "0135": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c25", "help.a10"]
+  ],
+  "0136": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c9", "help.a29"],
+   ["help.c17", "help.a18"],
+   ["help.c25", "help.a10"]
+  ],
+  "0137": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c25", "help.a10"]
+  ],
+  "0138": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c25", "help.a10"]
+  ],
+  "0139": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c25", "help.a10"]
+  ],
+  "013A": [
+   ["help.c19", "help.a33"]
+  ],
+  "0300": [
+   ["help.c11", "help.a34"]
+  ],
+  "0301": [
+   ["help.c11", "help.a34"]
+  ],
+  "0308": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c2", "help.a1"]
+  ],
+  "0309": [
+   ["help.c2", "help.a1"]
+  ],
+  "030A": [
+   ["help.c2", "help.a1"]
+  ],
+  "030B": [
+   ["help.c6", "help.a26"],
+   ["help.c2", "help.a1"]
+  ],
+  "0400": [
+   ["help.c11", "help.a34"]
+  ],
+  "0401": [
+   ["help.c11", "help.a34"]
+  ],
+  "0408": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c2", "help.a1"]
+  ],
+  "0409": [
+   ["help.c2", "help.a1"]
+  ],
+  "040A": [
+   ["help.c2", "help.a1"]
+  ],
+  "040B": [
+   ["help.c6", "help.a26"],
+   ["help.c15", "help.a3"],
+   ["help.c18", "help.a24"],
+   ["help.c2", "help.a1"]
+  ],
+  "040C": [
+   ["help.c6", "help.a26"],
+   ["help.c8", "help.a4"]
+  ],
+  "040D": [
+   ["help.c3", "help.a19"]
+  ],
+  "040E": [
+   ["help.c7", "help.a4"]
+  ],
+  "0500": [
+   ["help.c11", "help.a34"]
+  ],
+  "0501": [
+   ["help.c11", "help.a34"]
+  ],
+  "0508": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c2", "help.a1"]
+  ],
+  "0509": [
+   ["help.c2", "help.a1"]
+  ],
+  "050A": [
+   ["help.c2", "help.a1"]
+  ],
+  "050B": [
+   ["help.c6", "help.a26"],
+   ["help.c2", "help.a1"]
+  ],
+  "050C": [
+   ["help.c6", "help.a26"],
+   ["help.c2", "help.a1"]
+  ],
+  "050D": [
+   ["help.c13", "help.a36"]
+  ],
+  "050E": [
+   ["help.c12", "help.a27"],
+   ["help.c2", "help.a1"]
+  ],
+  "050F": [
+   ["help.c18", "help.a27"],
+   ["help.c16", "help.a1"]
+  ],
+  "0600": [
+   ["help.c11", "help.a34"]
+  ],
+  "0601": [
+   ["help.c11", "help.a34"]
+  ],
+  "0608": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c2", "help.a1"]
+  ],
+  "0609": [
+   ["help.c2", "help.a1"]
+  ],
+  "060A": [
+   ["help.c2", "help.a1"]
+  ],
+  "060B": [
+   ["help.c6", "help.a26"],
+   ["help.c18", "help.a24"],
+   ["help.c2", "help.a1"]
+  ],
+  "060C": [
+   ["help.c18", "help.a24"],
+   ["help.c2", "help.a1"]
+  ],
+  "060D": [
+   ["help.c18", "help.a24"],
+   ["help.c2", "help.a1"]
+  ],
+  "0610": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c2", "help.a1"]
+  ],
+  "0611": [
+   ["help.c34", "help.a15"]
+  ],
+  "0612": [
+   ["help.c34", "help.a15"]
+  ],
+  "0613": [
+   ["help.c2", "help.a1"]
+  ],
+  "0614": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c34", "help.a15"]
+  ],
+  "0615": [
+   ["help.c2", "help.a14"]
+  ],
+  "0616": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a14"]
+  ],
+  "0617": [
+   ["help.c2", "help.a14"]
+  ],
+  "0618": [
+   ["help.c2", "help.a14"]
+  ],
+  "0700": [
+   ["help.c11", "help.a34"]
+  ],
+  "0701": [
+   ["help.c11", "help.a34"]
+  ],
+  "0708": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c26", "help.a10"]
+  ],
+  "0709": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c35", "help.a16"],
+   ["help.c26", "help.a10"]
+  ],
+  "070A": [
+   ["help.c6", "help.a26"],
+   ["help.c35", "help.a16"],
+   ["help.c26", "help.a10"]
+  ],
+  "070B": [
+   ["help.c2", "help.a12"]
+  ],
+  "070C": [
+   ["help.c6", "help.a26"],
+   ["help.c28", "help.a5"],
+   ["help.c26", "help.a10"]
+  ],
+  "070D": [
+   ["help.c28", "help.a5"],
+   ["help.c26", "help.a10"]
+  ],
+  "070E": [
+   ["help.c6", "help.a26"],
+   ["help.c27", "help.a5"],
+   ["help.c26", "help.a10"]
+  ],
+  "070F": [
+   ["help.c28", "help.a5"],
+   ["help.c26", "help.a10"]
+  ],
+  "0710": [
+   ["help.c28", "help.a5"],
+   ["help.c26", "help.a10"]
+  ],
+  "0711": [
+   ["help.c27", "help.a5"],
+   ["help.c26", "help.a10"]
+  ],
+  "0712": [
+   ["help.c28", "help.a5"],
+   ["help.c26", "help.a10"]
+  ],
+  "0713": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c2", "help.a1"]
+  ],
+  "0714": [
+   ["help.c29", "help.a23"],
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c34", "help.a1"]
+  ],
+  "0715": [
+   ["help.c34", "help.a1"]
+  ],
+  "0716": [
+   ["help.c34", "help.a1"]
+  ],
+  "0717": [
+   ["help.c26", "help.a10"]
+  ],
+  "0718": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c32", "help.a7"],
+   ["help.c26", "help.a10"]
+  ],
+  "0719": [
+   ["help.c32", "help.a7"],
+   ["help.c26", "help.a10"]
+  ],
+  "071A": [
+   ["help.c26", "help.a10"]
+  ],
+  "071B": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c32", "help.a7"],
+   ["help.c26", "help.a10"]
+  ],
+  "071C": [
+   ["help.c32", "help.a7"],
+   ["help.c26", "help.a10"]
+  ],
+  "071D": [
+   ["help.c26", "help.a10"]
+  ],
+  "071E": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c17", "help.a18"],
+   ["help.c26", "help.a10"]
+  ],
+  "071F": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c17", "help.a18"],
+   ["help.c26", "help.a10"]
+  ],
+  "0728": [
+   ["help.c9", "help.a29"],
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c17", "help.a18"],
+   ["help.c26", "help.a10"]
+  ],
+  "0729": [
+   ["help.c9", "help.a29"],
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c17", "help.a18"],
+   ["help.c26", "help.a10"]
+  ],
+  "072A": [
+   ["help.c6", "help.a26"],
+   ["help.c17", "help.a18"],
+   ["help.c26", "help.a10"]
+  ],
+  "072B": [
+   ["help.c6", "help.a26"],
+   ["help.c17", "help.a18"],
+   ["help.c26", "help.a10"]
+  ],
+  "0800": [
+   ["help.c11", "help.a34"]
+  ],
+  "0801": [
+   ["help.c11", "help.a34"]
+  ],
+  "0810": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c2", "help.a11"]
+  ],
+  "0811": [
+   ["help.c22", "help.a8"]
+  ],
+  "0812": [
+   ["help.c22", "help.a8"]
+  ],
+  "0813": [
+   ["help.c25", "help.a11"]
+  ],
+  "0814": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c22", "help.a1"]
+  ],
+  "0815": [
+   ["help.c27", "help.a1"]
+  ],
+  "0816": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a1"]
+  ],
+  "0817": [
+   ["help.c27", "help.a2"]
+  ],
+  "0818": [
+   ["help.c27", "help.a11"]
+  ],
+  "0900": [
+   ["help.c11", "help.a34"]
+  ],
+  "0901": [
+   ["help.c11", "help.a34"]
+  ],
+  "0908": [
+   ["help.c5", "help.a30"],
+   ["help.c18", "help.a25"],
+   ["help.c2", "help.a1"]
+  ],
+  "0A00": [
+   ["help.c11", "help.a34"]
+  ],
+  "0A01": [
+   ["help.c11", "help.a34"]
+  ],
+  "0A08": [
+   ["help.c21", "help.a17"],
+   ["help.c20", "help.a35"],
+   ["help.c18", "help.a24"],
+   ["help.c2", "help.a1"]
+  ],
+  "0A09": [
+   ["help.c2", "help.a1"]
+  ],
+  "0A0A": [
+   ["help.c20", "help.a35"]
+  ],
+  "0B00": [
+   ["help.c11", "help.a34"]
+  ],
+  "0B01": [
+   ["help.c11", "help.a34"]
+  ],
+  "0B09": [
+   ["help.c2", "help.a1"]
+  ],
+  "0C00": [
+   ["help.c11", "help.a34"]
+  ],
+  "0C01": [
+   ["help.c11", "help.a34"]
+  ],
+  "0C09": [
+   ["help.c2", "help.a1"]
+  ],
+  "0D00": [
+   ["help.c11", "help.a34"]
+  ],
+  "0D01": [
+   ["help.c11", "help.a34"]
+  ],
+  "0D08": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c2", "help.a1"]
+  ],
+  "0D09": [
+   ["help.c23", "help.a28"],
+   ["help.c2", "help.a1"]
+  ],
+  "0D0A": [
+   ["help.c6", "help.a26"],
+   ["help.c10", "help.a26"],
+   ["help.c23", "help.a28"],
+   ["help.c2", "help.a1"]
+  ],
+  "0D0B": [
+   ["help.c2", "help.a1"]
+  ],
+  "0D0C": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c23", "help.a28"],
+   ["help.c2", "help.a1"]
+  ],
+  "0E00": [
+   ["help.c11", "help.a34"]
+  ],
+  "0E01": [
+   ["help.c11", "help.a34"]
+  ],
+  "0E08": [
+   ["help.c6", "help.a26"],
+   ["help.c1", "help.a26"],
+   ["help.c2", "help.a1"]
+  ],
+  "0E09": [
+   ["help.c2", "help.a1"]
+  ],
+  "0E0A": [
+   ["help.c2", "help.a1"]
+  ],
+  "0E0B": [
+   ["help.c6", "help.a26"],
+   ["help.c15", "help.a13"],
+   ["help.c18", "help.a24"],
+   ["help.c2", "help.a1"]
+  ],
+  "0E0D": [
+   ["help.c30", "help.a19"]
+  ],
+  "0F08": [
+   ["help.c29", "help.a23"],
+   ["help.c1", "help.a26"],
+   ["help.c6", "help.a26"],
+   ["help.c2", "help.a1"]
+  ],
+  "0F09": [
+   ["help.c1", "help.a26"],
+   ["help.c6", "help.a26"],
+   ["help.c2", "help.a1"]
+  ],
+  "0F0A": [
+   ["help.c27", "help.a1"]
+  ],
+  "0F0B": [
+   ["help.c1", "help.a26"],
+   ["help.c6", "help.a26"],
+   ["help.c2", "help.a1"]
+  ],
+  "0F0C": [
+   ["help.c27", "help.a1"]
+  ],
+  "0F0D": [
+   ["help.c27", "help.a1"]
+  ],
+  "0F0E": [
+   ["help.c27", "help.a1"]
+  ]
+ },
+ "symptoms": [
+  {
+   "title": "part.showerArm",
+   "feature": null,
+   "items": [
+    {
+     "symptom": "symptom.1",
+     "reasons": [
+      ["symptom.2", "symptom.3"],
+      ["symptom.4", "symptom.5"],
+      ["symptom.6", "help.a1"]
+     ]
+    },
+    {
+     "symptom": "symptom.7",
+     "reasons": [
+      ["help.c18", "help.a24"],
+      ["symptom.8", "symptom.9"],
+      ["symptom.6", "help.a1"]
+     ]
+    },
+    {
+     "symptom": "symptom.10",
+     "reasons": [
+      ["symptom.11", "symptom.12"],
+      ["symptom.13", "symptom.14"],
+      ["symptom.6", "help.a1"]
+     ]
+    },
+    {
+     "symptom": "symptom.15",
+     "reasons": [
+      ["symptom.13", "symptom.14"]
+     ]
+    },
+    {
+     "symptom": "symptom.16",
+     "reasons": [
+      ["symptom.11", "symptom.17"],
+      ["symptom.6", "symptom.18"]
+     ]
+    },
+    {
+     "symptom": "symptom.19",
+     "reasons": [
+      ["symptom.20", "symptom.21"],
+      ["symptom.6", "help.a1"]
+     ]
+    },
+    {
+     "symptom": "symptom.22",
+     "reasons": [
+      ["help.c7", "help.a16"]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "part.spray",
+   "feature": null,
+   "items": [
+    {
+     "symptom": "symptom.23",
+     "reasons": [
+      ["symptom.24", "symptom.25"],
+      ["symptom.26", "symptom.27"],
+      ["help.c17", "help.a18"]
+     ]
+    },
+    {
+     "symptom": "symptom.28",
+     "reasons": [
+      ["symptom.29", "symptom.30"]
+     ]
+    },
+    {
+     "symptom": "symptom.31",
+     "reasons": [
+      ["symptom.24", "symptom.25"],
+      ["symptom.32", "symptom.33"],
+      ["help.c7", "help.a16"],
+      ["help.c32", "help.a7"]
+     ]
+    },
+    {
+     "symptom": "symptom.34",
+     "reasons": [
+      ["symptom.35", "symptom.9"],
+      ["symptom.36", "symptom.37"],
+      ["symptom.38", "symptom.39"],
+      ["symptom.24", "symptom.25"],
+      ["symptom.32", "symptom.33"],
+      ["help.c7", "help.a16"],
+      ["help.c32", "help.a7"]
+     ]
+    },
+    {
+     "symptom": "symptom.40",
+     "reasons": [
+      ["symptom.35", "symptom.9"],
+      ["symptom.38", "symptom.39"]
+     ]
+    },
+    {
+     "symptom": "symptom.41",
+     "reasons": [
+      ["symptom.36", "symptom.37"],
+      ["symptom.38", "symptom.39"],
+      ["symptom.24", "symptom.25"],
+      ["symptom.32", "symptom.33"],
+      ["help.c32", "help.a7"]
+     ]
+    },
+    {
+     "symptom": "symptom.42",
+     "reasons": [
+      ["symptom.43", "symptom.44"]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "part.ladyShower",
+   "feature": "ladyShower",
+   "items": [
+    {
+     "symptom": "symptom.34",
+     "reasons": [
+      ["symptom.35", "symptom.9"],
+      ["symptom.38", "symptom.39"],
+      ["symptom.24", "symptom.25"],
+      ["symptom.32", "symptom.33"],
+      ["help.c32", "help.a7"]
+     ]
+    },
+    {
+     "symptom": "symptom.40",
+     "reasons": [
+      ["symptom.35", "symptom.9"],
+      ["symptom.38", "symptom.39"]
+     ]
+    },
+    {
+     "symptom": "symptom.1",
+     "reasons": [
+      ["symptom.45", "symptom.39"],
+      ["symptom.26", "symptom.27"],
+      ["symptom.32", "symptom.33"],
+      ["help.c7", "help.a16"]
+     ]
+    },
+    {
+     "symptom": "symptom.46",
+     "reasons": [
+      ["symptom.45", "symptom.39"],
+      ["symptom.47", "symptom.48"]
+     ]
+    },
+    {
+     "symptom": "symptom.49",
+     "reasons": [
+      ["symptom.24", "symptom.25"],
+      ["symptom.32", "symptom.33"],
+      ["help.c7", "help.a16"],
+      ["help.c32", "help.a7"]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "part.waterTemperature",
+   "feature": null,
+   "items": [
+    {
+     "symptom": "symptom.50",
+     "reasons": [
+      ["symptom.51", "symptom.9"],
+      ["symptom.52", "symptom.53"]
+     ]
+    },
+    {
+     "symptom": "symptom.54",
+     "reasons": [
+      ["symptom.51", "symptom.9"],
+      ["symptom.52", "symptom.53"],
+      ["symptom.55", "symptom.56"],
+      ["symptom.57", "symptom.56"]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "part.odour",
+   "feature": "odourExtraction",
+   "items": [
+    {
+     "symptom": "symptom.58",
+     "reasons": [
+      ["symptom.59", "symptom.60"],
+      ["symptom.61", "symptom.62"],
+      ["symptom.63", "symptom.64"]
+     ]
+    },
+    {
+     "symptom": "symptom.65",
+     "reasons": [
+      ["symptom.66", "symptom.67"],
+      ["symptom.2", "symptom.68"],
+      ["symptom.69", "help.a1"]
+     ]
+    },
+    {
+     "symptom": "symptom.70",
+     "reasons": [
+      ["symptom.71", "symptom.72"],
+      ["symptom.2", "help.a1"]
+     ]
+    },
+    {
+     "symptom": "symptom.19",
+     "reasons": [
+      ["symptom.69", "help.a1"]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "part.dryerArm",
+   "feature": "dryer",
+   "items": [
+    {
+     "symptom": "symptom.1",
+     "reasons": [
+      ["symptom.73", "symptom.74"],
+      ["symptom.75", "symptom.76"],
+      ["symptom.77", "help.a1"]
+     ]
+    },
+    {
+     "symptom": "symptom.7",
+     "reasons": [
+      ["help.c18", "help.a24"],
+      ["symptom.77", "help.a1"]
+     ]
+    },
+    {
+     "symptom": "symptom.46",
+     "reasons": [
+      ["symptom.11", "symptom.17"],
+      ["symptom.77", "help.a1"]
+     ]
+    },
+    {
+     "symptom": "symptom.78",
+     "reasons": [
+      ["symptom.11", "symptom.17"],
+      ["symptom.13", "symptom.14"],
+      ["symptom.77", "help.a1"]
+     ]
+    },
+    {
+     "symptom": "symptom.19",
+     "reasons": [
+      ["symptom.20", "symptom.79"],
+      ["help.c15", "help.a13"]
+     ]
+    },
+    {
+     "symptom": "symptom.80",
+     "reasons": [
+      ["symptom.51", "symptom.9"],
+      ["symptom.57", "help.a1"]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "part.lid",
+   "feature": "lid",
+   "items": [
+    {
+     "symptom": "symptom.81",
+     "reasons": [
+      ["help.c14", "help.a1"]
+     ]
+    },
+    {
+     "symptom": "symptom.82",
+     "reasons": [
+      ["symptom.83", "symptom.84"],
+      ["help.c14", "help.a1"]
+     ]
+    },
+    {
+     "symptom": "symptom.85",
+     "reasons": [
+      ["symptom.86", "symptom.87"],
+      ["symptom.88", "symptom.89"],
+      ["help.c14", "symptom.90"],
+      ["symptom.91", "symptom.92"],
+      ["symptom.93", "symptom.94"]
+     ]
+    },
+    {
+     "symptom": "symptom.95",
+     "reasons": [
+      ["symptom.91", "symptom.92"],
+      ["symptom.93", "symptom.94"],
+      ["symptom.96", "symptom.97"]
+     ]
+    },
+    {
+     "symptom": "symptom.98",
+     "reasons": [
+      ["symptom.83", "symptom.84"],
+      ["help.c14", "help.a1"]
+     ]
+    },
+    {
+     "symptom": "symptom.99",
+     "reasons": [
+      ["symptom.91", "symptom.92"]
+     ]
+    },
+    {
+     "symptom": "symptom.100",
+     "reasons": [
+      ["symptom.96", "symptom.97"]
+     ]
+    },
+    {
+     "symptom": "symptom.101",
+     "reasons": [
+      ["symptom.91", "symptom.102"]
+     ]
+    },
+    {
+     "symptom": "symptom.103",
+     "reasons": [
+      ["symptom.88", "symptom.104"],
+      ["symptom.105", "symptom.106"],
+      ["help.c14", "help.a1"]
+     ]
+    },
+    {
+     "symptom": "symptom.107",
+     "reasons": [
+      ["symptom.108", "symptom.109"]
+     ]
+    },
+    {
+     "symptom": "symptom.110",
+     "reasons": [
+      ["symptom.111", "symptom.112"],
+      ["symptom.2", "symptom.68"]
+     ]
+    },
+    {
+     "symptom": "symptom.113",
+     "reasons": [
+      ["symptom.114", "symptom.115"],
+      ["symptom.116", "symptom.117"],
+      ["help.c14", "help.a1"]
+     ]
+    },
+    {
+     "symptom": "symptom.19",
+     "reasons": [
+      ["symptom.20", "symptom.21"],
+      ["help.c14", "help.a1"]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "part.seatHeating",
+   "feature": "seatTemperature",
+   "items": [
+    {
+     "symptom": "symptom.118",
+     "reasons": [
+      ["symptom.119", "symptom.120"],
+      ["symptom.93", "symptom.94"],
+      ["help.c22", "help.a1"],
+      ["help.c25", "help.a11"]
+     ]
+    },
+    {
+     "symptom": "symptom.121",
+     "reasons": [
+      ["symptom.51", "symptom.9"],
+      ["help.c22", "help.a1"]
+     ]
+    },
+    {
+     "symptom": "symptom.122",
+     "reasons": [
+      ["help.c22", "help.a1"]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "part.panel",
+   "feature": null,
+   "items": [
+    {
+     "symptom": "symptom.123",
+     "reasons": [
+      ["symptom.124", "symptom.125"],
+      ["symptom.126", "help.a1"]
+     ]
+    },
+    {
+     "symptom": "symptom.127",
+     "reasons": [
+      ["symptom.126", "help.a1"]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "part.light",
+   "feature": "light",
+   "items": [
+    {
+     "symptom": "symptom.128",
+     "reasons": [
+      ["symptom.129", "symptom.9"]
+     ]
+    },
+    {
+     "symptom": "symptom.130",
+     "reasons": [
+      ["symptom.131", "symptom.132"],
+      ["symptom.133", "help.a1"]
+     ]
+    },
+    {
+     "symptom": "symptom.134",
+     "reasons": [
+      ["symptom.135", "symptom.9"],
+      ["symptom.93", "symptom.94"]
+     ]
+    }
+   ]
+  }
+ ]
+}

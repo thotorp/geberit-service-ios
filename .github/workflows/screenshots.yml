@@ -1,0 +1,42 @@
+# Takes pictures of the app in the simulator, with a toilet that does not exist (App/Example.swift).
+# Runs when the branch "screenshots" is pushed. The pictures end up on the branch "screenshots-result".
+name: Screenshots
+on:
+  push:
+    branches: [screenshots]
+permissions:
+  contents: write
+concurrency:
+  group: screenshots
+  cancel-in-progress: true
+jobs:
+  screenshots:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build for the simulator
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          set -o pipefail
+          xcodebuild build -project GeberitService.xcodeproj -scheme GeberitService \
+            -configuration Debug -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO | tee build.log | grep -E "error:|BUILD" || true
+          grep -q "BUILD SUCCEEDED" build.log
+      - name: Take the pictures
+        run: bash tools/screenshots.sh build/Build/Products/Debug-iphonesimulator/GeberitService.app pictures
+      - name: Keep the pictures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan screenshots-result
+          git rm -rfq --cached .
+          git add -f pictures
+          git commit -qm "Screenshots"
+          # The network of the Mac is away for a moment now and then.
+          for wait in 10 30 60 0; do
+            git push -f origin screenshots-result && exit 0
+            sleep $wait
+          done
+          exit 1

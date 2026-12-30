@@ -1,0 +1,14 @@
+.DS_Store
+.build/
+DerivedData/
+*.xcodeproj/
+App/Info.plist
+*.p8
+*.p12
+*.mobileprovision
+.env
+build/
+build.log
+Payload/
+*.ipa
+sketches/
