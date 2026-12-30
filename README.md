@@ -38,12 +38,12 @@ Click to enlarge. The pictures show a toilet that does not exist.
   <a href="docs/screenshots/remote.jpg"><img src="docs/screenshots/remote.jpg" alt="Remote control" width="200"></a>
   <a href="docs/screenshots/maintenance.jpg"><img src="docs/screenshots/maintenance.jpg" alt="Maintenance" width="200"></a>
   <a href="docs/screenshots/faults.jpg"><img src="docs/screenshots/faults.jpg" alt="Fault codes with cause and measure" width="200"></a>
-  <a href="docs/screenshots/settings.jpg"><img src="docs/screenshots/settings.jpg" alt="Settings" width="200"></a>
 </p>
 
-Maintenance step by step, and the other pages:
+Settings, maintenance step by step, and the other pages:
 
 <p>
+  <a href="docs/screenshots/settings.jpg"><img src="docs/screenshots/settings.jpg" alt="Settings" width="200"></a>
   <a href="docs/screenshots/descaling.jpg"><img src="docs/screenshots/descaling.jpg" alt="Descaling step by step" width="200"></a>
   <a href="docs/screenshots/arm.jpg"><img src="docs/screenshots/arm.jpg" alt="Cleaning the shower arm and the dryer arm" width="200"></a>
   <a href="docs/screenshots/lid.jpg"><img src="docs/screenshots/lid.jpg" alt="Lid position" width="200"></a>
@@ -51,7 +51,6 @@ Maintenance step by step, and the other pages:
   <a href="docs/screenshots/backup.jpg"><img src="docs/screenshots/backup.jpg" alt="Backup of the settings" width="200"></a>
   <a href="docs/screenshots/log.jpg"><img src="docs/screenshots/log.jpg" alt="Log of faults and descalings, day by day" width="200"></a>
   <a href="docs/screenshots/report.jpg"><img src="docs/screenshots/report.jpg" alt="Service report as a PDF" width="200"></a>
-  <a href="docs/screenshots/guides.jpg"><img src="docs/screenshots/guides.jpg" alt="Links to the Geberit manuals" width="200"></a>
 </p>
 
 ## Features
