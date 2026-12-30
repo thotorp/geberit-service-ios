@@ -93,7 +93,8 @@ The app talks directly to the toilet. There is nothing in between, and nothing t
 Three behaviours worth knowing:
 
 - **One connection at a time.** The toilet accepts one Bluetooth connection, and its own remote is
-  dead while the app is connected. The app lets go when you leave it.
+  dead while the app is connected. The app lets go when you leave it, and connects
+  again by itself if you are back within five minutes.
 - **Verified writes.** Every setting is read back from the toilet after it is changed.
 - **Nothing is repeated.** A command is never sent again by itself.
 

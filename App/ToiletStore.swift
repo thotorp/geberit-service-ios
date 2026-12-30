@@ -149,6 +149,10 @@ final class ToiletStore: ObservableObject {
     private let link = ToiletLink()
     private var pollTask: Task<Void, Never>?
     private var isLeaving = false
+    private var chosenToilet: UUID?
+    /// The toilet to connect to again when the owner has only been in another app for a moment.
+    private var returnTo: (toilet: UUID, until: Date)?
+    private static let returnTime: TimeInterval = 5 * 60
     /// The adjustment was begun over this connection, and the toilet has said so. Only then may
     /// the part be moved: outside an adjustment a step may change the stored position itself.
     @Published private(set) var canMovePart = false
@@ -162,7 +166,10 @@ final class ToiletStore: ObservableObject {
             MainActor.assumeIsolated { self?.linkChanged(to: state) }
         }
         link.onFound = { [weak self] toilets in
-            MainActor.assumeIsolated { self?.found = toilets }
+            MainActor.assumeIsolated {
+                self?.found = toilets
+                self?.returnIfPossible()
+            }
         }
         #if targetEnvironment(simulator)
         if let page = Example.page { showExample(page: page) }
@@ -192,12 +199,38 @@ final class ToiletStore: ObservableObject {
 
     func connect(_ toilet: FoundToilet) {
         connectMessage = nil
+        chosenToilet = toilet.id
+        // One attempt only: if it fails, the owner chooses.
+        returnTo = nil
         link.connect(toilet.id)
+    }
+
+    private func returnIfPossible() {
+        guard let returnTo, linkState == .searching, !isLeaving else { return }
+        guard Date() < returnTo.until else {
+            self.returnTo = nil
+            return
+        }
+        if let toilet = found.first(where: { $0.id == returnTo.toilet }) { connect(toilet) }
+    }
+
+    /// The app is put away: lets go, but connects again if the owner is soon back.
+    func leaveForNow() {
+        if !isLeaving, isConnected || linkState == .connecting, let chosenToilet {
+            returnTo = (chosenToilet, Date().addingTimeInterval(Self.returnTime))
+        }
+        letGo()
+    }
+
+    /// The owner is finished with the toilet.
+    func leave() {
+        returnTo = nil
+        letGo()
     }
 
     /// Lets go of the toilet. An adjustment is saved first: until then the toilet stays in
     /// its service state and the remote control is locked.
-    func leave() {
+    private func letGo() {
         guard !isLeaving else { return }
         guard isConnected, unfinished.openPart != nil || isSending || stopsUnderWay > 0 || backupWork != nil else {
             link.disconnect()
@@ -209,6 +242,8 @@ final class ToiletStore: ObservableObject {
             await endAdjustment()
             link.disconnect()
             isLeaving = false
+            // The owner can be back already, and the list must never be dead.
+            if UIApplication.shared.applicationState == .active { search() }
             UIApplication.shared.endBackgroundTask(work)
         }
     }
@@ -229,8 +264,8 @@ final class ToiletStore: ObservableObject {
         pollTask = nil
         if case .failed(let text) = state {
             connectMessage = text
-            // Look again, so that the list is never dead.
-            Task { search() }
+            // Look again, so that the list is never dead. While leaving, that is done at the end.
+            if !isLeaving { Task { search() } }
         }
         guard state == .ready else { return }
         clearReadings()

@@ -1,3 +1,5 @@
+New in 0.3.3: the app still lets go of the toilet when you leave it, so that the remote control works. If you are back within five minutes, it connects again by itself.
+
 New in 0.3.2: **Short report**, a switch on the page Service report. It shows each fault only once, with the number of times and when it last occurred, and leaves out the full log.
 
 New in 0.3.1: the app no longer says that a bridge has to be switched off first. Only a proxy has to be off.
