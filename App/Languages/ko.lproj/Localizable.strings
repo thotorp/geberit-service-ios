@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "ko";
 "signal.hint" = "색 막대가 길수록 변기에 가까운 것입니다.";
-"connect.oneThing" = "브리지나 프록시가 있으면 먼저 끄세요. 변기는 한 번에 하나의 기기에만 연결할 수 있습니다.";
+"connect.oneThing" = "프록시가 있으면 먼저 끄세요. 변기는 한 번에 하나의 기기에만 연결할 수 있습니다.";
 "connect.remote" = "앱이 연결되어 있는 동안에는 리모컨이 작동하지 않습니다.";
 "connect.title" = "변기 찾기";
 "connect.connecting" = "연결 중";

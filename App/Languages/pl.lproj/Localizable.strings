@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "pl";
 "signal.hint" = "Im dłuższe kolorowe pole, tym bliżej toalety jesteś.";
-"connect.oneThing" = "Jeśli masz mostek lub proxy, najpierw je wyłącz. Toaleta może być połączona tylko z jednym urządzeniem naraz.";
+"connect.oneThing" = "Jeśli masz proxy, najpierw je wyłącz. Toaleta może być połączona tylko z jednym urządzeniem naraz.";
 "connect.remote" = "Pilot nie działa, gdy aplikacja jest połączona.";
 "connect.title" = "Znajdź toaletę";
 "connect.connecting" = "Łączenie";

@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "ro";
 "signal.hint" = "Cu cât câmpul colorat este mai lung, cu atât sunteți mai aproape de toaletă.";
-"connect.oneThing" = "Dacă aveți un bridge sau un proxy, opriți-l mai întâi. Toaleta poate fi conectată la un singur lucru odată.";
+"connect.oneThing" = "Dacă aveți un proxy, opriți-l mai întâi. Toaleta poate fi conectată la un singur lucru odată.";
 "connect.remote" = "Telecomanda nu funcționează cât timp aplicația este conectată.";
 "connect.title" = "Găsiți toaleta";
 "connect.connecting" = "Se conectează";

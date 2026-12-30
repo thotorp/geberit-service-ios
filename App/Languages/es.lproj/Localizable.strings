@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "es";
 "signal.hint" = "Cuanto más largo es el campo de color, más cerca estás del inodoro.";
-"connect.oneThing" = "Si tienes un bridge o un proxy, apágalo primero. El inodoro solo puede estar conectado a un dispositivo a la vez.";
+"connect.oneThing" = "Si tienes un proxy, apágalo primero. El inodoro solo puede estar conectado a un dispositivo a la vez.";
 "connect.remote" = "El mando a distancia no funciona mientras la app está conectada.";
 "connect.title" = "Buscar el inodoro";
 "connect.connecting" = "Conectando";

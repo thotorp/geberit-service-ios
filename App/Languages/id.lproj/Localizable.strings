@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "id";
 "signal.hint" = "Makin panjang bidang berwarna, makin dekat Anda dengan toilet.";
-"connect.oneThing" = "Jika Anda memakai bridge atau proxy, matikan dulu. Toilet hanya dapat terhubung ke satu perangkat pada satu waktu.";
+"connect.oneThing" = "Jika Anda memakai proxy, matikan dulu. Toilet hanya dapat terhubung ke satu perangkat pada satu waktu.";
 "connect.remote" = "Remote control tidak berfungsi selama app terhubung.";
 "connect.title" = "Temukan toilet";
 "connect.connecting" = "Menghubungkan";

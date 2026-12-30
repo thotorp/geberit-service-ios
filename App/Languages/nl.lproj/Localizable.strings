@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "nl";
 "signal.hint" = "Hoe langer het gekleurde vlak, hoe dichter je bij het toilet bent.";
-"connect.oneThing" = "Heb je een bridge of een proxy, schakel die dan eerst uit. Het toilet kan maar met één ding tegelijk verbonden zijn.";
+"connect.oneThing" = "Heb je een proxy, schakel die dan eerst uit. Het toilet kan maar met één ding tegelijk verbonden zijn.";
 "connect.remote" = "De afstandsbediening werkt niet zolang de app verbonden is.";
 "connect.title" = "Zoek het toilet";
 "connect.connecting" = "Verbinden";

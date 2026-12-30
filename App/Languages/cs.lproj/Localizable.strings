@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "cs";
 "signal.hint" = "Čím delší je barevné pole, tím blíž jste k toaletě.";
-"connect.oneThing" = "Pokud máte bridge nebo proxy, nejprve je vypněte. Toaleta může být připojena vždy jen k jednomu zařízení.";
+"connect.oneThing" = "Pokud máte proxy, nejprve toto zařízení vypněte. Toaleta může být připojena vždy jen k jednomu zařízení.";
 "connect.remote" = "Dálkové ovládání nefunguje, dokud je aplikace připojená.";
 "connect.title" = "Najít toaletu";
 "connect.connecting" = "Připojování";

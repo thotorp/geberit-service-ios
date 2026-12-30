@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "hu";
 "signal.hint" = "Minél hosszabb a színes mező, annál közelebb van a WC-hez.";
-"connect.oneThing" = "Ha van hídja vagy proxyja, először azt kapcsolja ki. A WC egyszerre csak egy dologhoz csatlakozhat.";
+"connect.oneThing" = "Ha van proxyja, először azt kapcsolja ki. A WC egyszerre csak egy dologhoz csatlakozhat.";
 "connect.remote" = "A távirányító nem működik, amíg az app csatlakozik.";
 "connect.title" = "WC keresése";
 "connect.connecting" = "Csatlakozás";

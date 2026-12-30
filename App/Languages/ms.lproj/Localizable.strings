@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "ms";
 "signal.hint" = "Lebih panjang medan berwarna, lebih dekat anda dengan tandas.";
-"connect.oneThing" = "Jika anda ada bridge atau proksi, matikannya dahulu. Tandas hanya boleh disambungkan kepada satu peranti pada satu masa.";
+"connect.oneThing" = "Jika anda ada proksi, matikannya dahulu. Tandas hanya boleh disambungkan kepada satu peranti pada satu masa.";
 "connect.remote" = "Alat kawalan jauh tidak berfungsi semasa app disambungkan.";
 "connect.title" = "Cari tandas";
 "connect.connecting" = "Menyambung";

@@ -12,7 +12,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
 </p>
 
-**[Install](#install)** · **[Screenshots](#screenshots)** · **[Features](#features)** · **[Setup](#setup)** · **[FAQ](#faq)** · **[Error codes](https://github.com/thotorp/homey-geberit-aquaclean/blob/main/docs/ERROR_CODES.md)** · **[Homey app](https://github.com/thotorp/homey-geberit-aquaclean)** · **[Development](#development)**
+**[Disclaimer](#disclaimer)** · **[Install](#install)** · **[Screenshots](#screenshots)** · **[Features](#features)** · **[Setup](#setup)** · **[FAQ](#faq)** · **[Error codes](https://github.com/thotorp/homey-geberit-aquaclean/blob/main/docs/ERROR_CODES.md)** · **[Homey app](https://github.com/thotorp/homey-geberit-aquaclean)** · **[Development](#development)**
 
 A free iPhone app for **Geberit AquaClean** shower toilets. It connects to the toilet over
 Bluetooth, has a remote control, and shows maintenance, stored faults and statistics. You can also
@@ -22,6 +22,14 @@ server, no tracking.
 Developed against a **Mera Comfort**. Other AquaClean models share the same Bluetooth protocol, but
 are untested (see [Requirements](#requirements)); reports are welcome. The app is **not** made by,
 approved by or connected to Geberit.
+
+## Disclaimer
+
+This is a private, free project. It is not made by, approved by or connected to Geberit, and Geberit
+gives no support for it. You use the app at your own risk. Wrong use can damage the toilet, cause
+water damage and affect the warranty. I take no responsibility for damage or loss that comes from
+using it. Do not open the toilet yourself: there is 230 V inside. Repairs are a job for Geberit
+service or a qualified professional.
 
 ## Install
 
@@ -114,7 +122,7 @@ trusting the developer and Developer Mode, with help if something does not work.
 
 ### 2. Connect to the toilet
 
-1. Switch off a bridge or proxy if you have one, and close Geberit Home.
+1. Switch off a proxy if you have one, and close Geberit Home.
 2. Open the app at the toilet, and say yes when it asks for Bluetooth.
 3. Tap the toilet in the list. The longer the coloured field, the closer you are.
 
@@ -142,8 +150,8 @@ with the same account, and it works for seven new days. See
 
 **The app does not find the toilet. What can I do?**
 
-Something else is probably connected to it. Switch off the bridge or proxy, close Geberit Home, and
-move closer.
+Something else is probably connected to it. Switch off the proxy, close Geberit Home, and move
+closer.
 
 **The remote control does not work. Is something wrong?**
 

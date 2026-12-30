@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "tr";
 "signal.hint" = "Renkli alan ne kadar uzunsa klozete o kadar yakınsınız.";
-"connect.oneThing" = "Köprü veya proxy kullanıyorsanız önce onu kapatın. Klozet aynı anda yalnızca tek bir şeye bağlanabilir.";
+"connect.oneThing" = "Proxy kullanıyorsanız önce onu kapatın. Klozet aynı anda yalnızca tek bir şeye bağlanabilir.";
 "connect.remote" = "Uygulama bağlıyken uzaktan kumanda çalışmaz.";
 "connect.title" = "Klozeti bul";
 "connect.connecting" = "Bağlanıyor";

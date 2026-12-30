@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "sl";
 "signal.hint" = "Čim daljše je barvno polje, tem bližje ste stranišču.";
-"connect.oneThing" = "Če imate most ali proxy, ga najprej izklopite. Stranišče je lahko naenkrat povezano samo z eno napravo.";
+"connect.oneThing" = "Če imate proxy, ga najprej izklopite. Stranišče je lahko naenkrat povezano samo z eno napravo.";
 "connect.remote" = "Daljinski upravljalnik ne deluje, dokler je aplikacija povezana.";
 "connect.title" = "Poišči stranišče";
 "connect.connecting" = "Povezovanje";

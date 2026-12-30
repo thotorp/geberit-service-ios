@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "nb";
 "signal.hint" = "Jo lengre felt, jo nærmere er du toalettet.";
-"connect.oneThing" = "Har du en bro eller proxy, må den slås av først. Toalettet kan bare være koblet til én ting om gangen.";
+"connect.oneThing" = "Har du en proxy, må den slås av først. Toalettet kan bare være koblet til én ting om gangen.";
 "connect.remote" = "Fjernkontrollen virker ikke mens appen er koblet til.";
 "connect.title" = "Finn toalettet";
 "connect.connecting" = "Kobler til";

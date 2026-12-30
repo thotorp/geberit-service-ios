@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "de";
 "signal.hint" = "Je länger das farbige Feld, desto näher bist du am WC.";
-"connect.oneThing" = "Wenn du eine Bridge oder einen Proxy hast, schalte dieses Gerät zuerst aus. Das WC kann immer nur mit einem Gerät verbunden sein.";
+"connect.oneThing" = "Wenn du einen Proxy hast, schalte ihn zuerst aus. Das WC kann immer nur mit einem Gerät verbunden sein.";
 "connect.remote" = "Die Fernbedienung funktioniert nicht, solange die App verbunden ist.";
 "connect.title" = "WC suchen";
 "connect.connecting" = "Verbinden";

@@ -1,3 +1,7 @@
+New in 0.3.1: the app no longer says that a bridge has to be switched off first. Only a proxy has to be off.
+
+New in 0.3.0:
+
 - Remote control on the first page: showers, dryer, stop and lid, and oscillation, odour extraction, seat heating, spray and temperatures for the visit in progress
 - Settings for the basic profile and for each of the user profiles 1 to 4
 - Light or dark look, or as the phone

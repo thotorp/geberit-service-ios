@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "hr";
 "signal.hint" = "Što je obojeno polje dulje, to ste bliže WC-u.";
-"connect.oneThing" = "Ako imate bridge ili proxy, prvo ga isključite. WC može istodobno biti povezan samo s jednim uređajem.";
+"connect.oneThing" = "Ako imate proxy, prvo ga isključite. WC može istodobno biti povezan samo s jednim uređajem.";
 "connect.remote" = "Daljinski upravljač ne radi dok je aplikacija povezana.";
 "connect.title" = "Pronađi WC";
 "connect.connecting" = "Povezivanje";

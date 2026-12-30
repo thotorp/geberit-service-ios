@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "lt";
 "signal.hint" = "Kuo ilgesnis spalvotas laukas, tuo arčiau unitazo esate.";
-"connect.oneThing" = "Jei turite tiltą arba „proxy“, pirmiausia juos išjunkite. Unitazas vienu metu gali būti prijungtas tik prie vieno įrenginio.";
+"connect.oneThing" = "Jei turite „proxy“, pirmiausia jį išjunkite. Unitazas vienu metu gali būti prijungtas tik prie vieno įrenginio.";
 "connect.remote" = "Kol programa prijungta, nuotolinio valdymo pultas neveikia.";
 "connect.title" = "Rasti unitazą";
 "connect.connecting" = "Jungiamasi";

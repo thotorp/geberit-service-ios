@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "pt-BR";
 "signal.hint" = "Quanto mais longa a faixa colorida, mais perto você está do vaso sanitário.";
-"connect.oneThing" = "Se você tem uma ponte ou um proxy, desligue-o primeiro. O vaso só pode estar conectado a uma coisa por vez.";
+"connect.oneThing" = "Se você tem um proxy, desligue-o primeiro. O vaso só pode estar conectado a uma coisa por vez.";
 "connect.remote" = "O controle remoto não funciona enquanto o app está conectado.";
 "connect.title" = "Encontrar o vaso sanitário";
 "connect.connecting" = "Conectando";

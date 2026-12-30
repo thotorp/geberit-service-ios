@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "ca";
 "signal.hint" = "Com més llarga és la franja de color, més a prop ets del vàter.";
-"connect.oneThing" = "Si tens un pont o un proxy, apaga’l primer. El vàter només pot estar connectat a una cosa alhora.";
+"connect.oneThing" = "Si tens un proxy, apaga’l primer. El vàter només pot estar connectat a una cosa alhora.";
 "connect.remote" = "El comandament a distància no funciona mentre l’app està connectada.";
 "connect.title" = "Troba el vàter";
 "connect.connecting" = "Connectant";

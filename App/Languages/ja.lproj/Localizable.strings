@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "ja";
 "signal.hint" = "色のついたバーが長いほど、トイレに近いことを示します。";
-"connect.oneThing" = "ブリッジやプロキシがある場合は、先に電源を切ってください。トイレが同時に接続できる相手は1つだけです。";
+"connect.oneThing" = "プロキシがある場合は、先に電源を切ってください。トイレが同時に接続できる相手は1つだけです。";
 "connect.remote" = "アプリの接続中はリモコンを使えません。";
 "connect.title" = "トイレを探す";
 "connect.connecting" = "接続中";

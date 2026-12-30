@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "fr";
 "signal.hint" = "Plus la zone colorée est longue, plus vous êtes près du WC.";
-"connect.oneThing" = "Si vous avez un bridge ou un proxy, éteignez-le d'abord. Le WC ne peut être connecté qu'à un seul appareil à la fois.";
+"connect.oneThing" = "Si vous avez un proxy, éteignez-le d'abord. Le WC ne peut être connecté qu'à un seul appareil à la fois.";
 "connect.remote" = "La télécommande ne fonctionne pas tant que l'app est connectée.";
 "connect.title" = "Trouver le WC";
 "connect.connecting" = "Connexion";

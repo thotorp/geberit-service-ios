@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "fi";
 "signal.hint" = "Mitä pidempi värillinen kenttä on, sitä lähempänä olet wc-istuinta.";
-"connect.oneThing" = "Jos sinulla on silta tai proxy, sammuta se ensin. Wc-istuin voi olla yhteydessä vain yhteen asiaan kerrallaan.";
+"connect.oneThing" = "Jos sinulla on proxy, sammuta se ensin. Wc-istuin voi olla yhteydessä vain yhteen asiaan kerrallaan.";
 "connect.remote" = "Kaukosäädin ei toimi, kun appi on yhdistettynä.";
 "connect.title" = "Etsi wc-istuin";
 "connect.connecting" = "Yhdistetään";

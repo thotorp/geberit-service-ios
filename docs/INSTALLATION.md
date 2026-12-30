@@ -52,13 +52,13 @@ is trusted. Do steps 1 and 2 first.
 
 ## 4. Open the app
 
-1. Switch off a bridge or proxy if you have one, and close Geberit Home. The toilet can only be
+1. Switch off a proxy if you have one, and close Geberit Home. The toilet can only be
    connected to one thing at a time.
 2. Open the app at the toilet, and say yes when it asks for Bluetooth.
 3. Tap the toilet in the list.
 
 When you are finished, tap the cross at the top right. The remote control then works again, and you
-can switch the bridge or proxy back on.
+can switch the proxy back on.
 
 ## After seven days
 
@@ -77,4 +77,4 @@ Apps that have expired also count, until you delete them.
 | The phone says that the developer is not trusted | Do step 2 |
 | The phone asks for Developer Mode | Do step 3 |
 | The app no longer opens | Seven days have passed. Do step 1 again |
-| The app does not find the toilet | Switch off the bridge, the proxy and Geberit Home, and move closer |
+| The app does not find the toilet | Switch off the proxy, close Geberit Home, and move closer |

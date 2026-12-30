@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "pt-PT";
 "signal.hint" = "Quanto mais comprida for a faixa colorida, mais perto está da sanita.";
-"connect.oneThing" = "Se tiver uma ponte ou um proxy, desligue-o primeiro. A sanita só pode estar ligada a uma coisa de cada vez.";
+"connect.oneThing" = "Se tiver um proxy, desligue-o primeiro. A sanita só pode estar ligada a uma coisa de cada vez.";
 "connect.remote" = "O telecomando não funciona enquanto a app estiver ligada.";
 "connect.title" = "Encontrar a sanita";
 "connect.connecting" = "A ligar";

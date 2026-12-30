@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "zh-Hans";
 "signal.hint" = "彩色条越长，表示你离马桶越近。";
-"connect.oneThing" = "如果你有网桥或代理，请先将其关闭。马桶一次只能与一个设备连接。";
+"connect.oneThing" = "如果你有代理，请先将其关闭。马桶一次只能与一个设备连接。";
 "connect.remote" = "App 连接期间，遥控器无法使用。";
 "connect.title" = "查找马桶";
 "connect.connecting" = "正在连接";

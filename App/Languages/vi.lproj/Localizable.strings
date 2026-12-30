@@ -1,7 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "vi";
 "signal.hint" = "Dải màu càng dài thì bạn càng ở gần bồn cầu.";
-"connect.oneThing" = "Nếu bạn có bridge hoặc proxy, hãy tắt nó trước. Bồn cầu chỉ có thể kết nối với một thiết bị tại một thời điểm.";
+"connect.oneThing" = "Nếu bạn có proxy, hãy tắt nó trước. Bồn cầu chỉ có thể kết nối với một thiết bị tại một thời điểm.";
 "connect.remote" = "Điều khiển từ xa không hoạt động khi ứng dụng đang kết nối.";
 "connect.title" = "Tìm bồn cầu";
 "connect.connecting" = "Đang kết nối";
