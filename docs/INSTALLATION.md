@@ -2,7 +2,7 @@
 
 It is **free**. You do **not** need a paid developer account with Apple, an ordinary Apple Account
 is enough. The app is not in the App Store, so you install it from a PC or Mac with the free program
-iLoader.
+[iLoader](https://iloader.app).
 
 In short: sign in, install the app, trust the developer, turn on Developer Mode.
 
@@ -18,8 +18,8 @@ In short: sign in, install the app, trust the developer, turn on Developer Mode.
 
 ## 1. Sign in and install the app
 
-1. Open iLoader and sign in with your Apple Account at the top. You get a code on the phone, which
-   you enter.
+1. Open [iLoader](https://iloader.app) and sign in with your Apple Account at the top. You get a code
+   on the phone, which you enter.
 2. Connect the iPhone to the computer with the cable. Unlock the phone, tap **Trust** when it asks,
    and enter the passcode.
 3. Choose the phone under **Devices**. If the list is empty, press **Refresh Devices**.
@@ -71,7 +71,7 @@ Apps that have expired also count, until you delete them.
 
 | Problem | Try this |
 |---|---|
-| iLoader does not find the phone | Unlock the phone, tap Trust, and try another cable. On Windows, iTunes must be installed |
+| [iLoader](https://iloader.app) does not find the phone | Unlock the phone, tap Trust, and try another cable. On Windows, iTunes must be installed |
 | Import IPA only shows an error | Sign in first, and choose the phone under Devices |
 | Signing in fails | Check that two-factor authentication is on, wait a little and try again |
 | The phone says that the developer is not trusted | Do step 2 |
