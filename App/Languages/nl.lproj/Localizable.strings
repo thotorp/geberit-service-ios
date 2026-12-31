@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "nl";
 "signal.hint" = "Hoe langer het gekleurde vlak, hoe dichter je bij het toilet bent.";
+"connect.auto" = "Automatisch verbinden";
 "connect.oneThing" = "Heb je een proxy, schakel die dan eerst uit. Het toilet kan maar met één ding tegelijk verbonden zijn.";
 "connect.remote" = "De afstandsbediening werkt niet zolang de app verbonden is.";
 "connect.title" = "Zoek het toilet";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, opgeslagen storingen";
 "clock.ahead" = "De klok loopt {0} voor";
 "clock.behind" = "De klok loopt {0} achter";
-"clock.set" = "De eigen klok van het toilet kan verkeerd lopen. Vergelijk een storing met een tijdstip dat je kent en corrigeer de klok hier. Dit verandert alleen de tijden in de app.";
+"clock.waiting" = "Het toilet en de iPhone hebben elk hun eigen klok. De tijden worden automatisch gecorrigeerd wanneer er een nieuwe storing komt terwijl je verbonden bent. Je kunt de klok ook zelf instellen.";
+"clock.set" = "Je hebt de klok zelf ingesteld. De app neemt het over zodra die het verschil kan berekenen.";
+"clock.failed" = "De app kon het verschil niet berekenen na de laatste storing. Stel de klok zelf in, of wacht op de volgende nieuwe storing.";
 "clock.none" = "Dit model heeft geen klok, dus de storingen hebben geen datum.";
 "clock.right" = "De klok van het toilet loopt gelijk.";
 "clock.isAhead" = "De klok van het toilet loopt {0} voor. De tijden zijn gecorrigeerd.";

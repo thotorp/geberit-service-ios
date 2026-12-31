@@ -163,6 +163,12 @@ public enum ToiletClock {
         let ahead = TimeInterval(seconds) - now.timeIntervalSince1970
         return abs(ahead) < 30 * 86400 ? ahead : nil
     }
+
+    /// The same from the answer to a list: the number of parameters comes before the first one.
+    public static func secondsAhead(listAnswer: [UInt8], now: Date) throws -> TimeInterval? {
+        guard listAnswer.first == 1 else { throw ToiletError.unexpectedAnswer }
+        return try secondsAhead(answer: Array(listAnswer.dropFirst()), now: now)
+    }
 }
 
 private func date(_ seconds: Int?) -> Date? {

@@ -4,6 +4,7 @@ import ToiletKit
 struct ConnectView: View {
     @EnvironmentObject private var store: ToiletStore
     @Environment(\.scenePhase) private var scenePhase
+    @AppStorage(ToiletStore.connectsByItselfKey) private var connectsByItself = false
     @State private var message: String?
 
     var body: some View {
@@ -30,6 +31,7 @@ struct ConnectView: View {
                 }
                 .padding(.top, 6)
             }
+            Section { Toggle(tr("connect.auto"), isOn: $connectsByItself) }
             if !store.log.isEmpty {
                 Section { ShareLink(tr("log.share"), item: store.log.joined(separator: "\n")) }
             }

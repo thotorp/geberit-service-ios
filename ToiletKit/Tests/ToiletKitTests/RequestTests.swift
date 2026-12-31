@@ -13,7 +13,7 @@ final class RequestTests: XCTestCase {
     private var everyRequest: [ReadRequest] {
         var all: [ReadRequest] = [
             .status, .positions, .identification, .commissioningDate, .firmware,
-            .descaling, .filter, .clock, .appClock, .registration
+            .descaling, .filter, .clock, .clockInList, .appClock, .registration
         ]
         all += Setting.all.map { ReadRequest.setting($0) }
         all += ProfileSetting.allCases.map { ReadRequest.session($0) }

@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "lt";
 "signal.hint" = "Kuo ilgesnis spalvotas laukas, tuo arčiau unitazo esate.";
+"connect.auto" = "Prisijungti automatiškai";
 "connect.oneThing" = "Jei turite „proxy“, pirmiausia jį išjunkite. Unitazas vienu metu gali būti prijungtas tik prie vieno įrenginio.";
 "connect.remote" = "Kol programa prijungta, nuotolinio valdymo pultas neveikia.";
 "connect.title" = "Rasti unitazą";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, įrašyti gedimai";
 "clock.ahead" = "Laikrodis skuba: {0}";
 "clock.behind" = "Laikrodis vėluoja: {0}";
-"clock.set" = "Paties unitazo laikrodis gali būti netikslus. Palyginkite kurį nors gedimą su jums žinomu laiku ir pataisykite čia. Tai pakeičia tik laiką programoje.";
+"clock.waiting" = "Unitazas ir „iPhone“ turi atskirus laikrodžius. Laikas pataisomas automatiškai, kai prisijungus atsiranda naujas gedimas. Laikrodį galite nustatyti ir patys.";
+"clock.set" = "Laikrodį nustatėte patys. Programa tai perims, kai galės apskaičiuoti skirtumą.";
+"clock.failed" = "Programai nepavyko apskaičiuoti skirtumo po paskutinio gedimo. Nustatykite laikrodį patys arba palaukite kito naujo gedimo.";
 "clock.none" = "Šis modelis laikrodžio neturi, todėl gedimai yra be datos.";
 "clock.right" = "Unitazo laikrodis tikslus.";
 "clock.isAhead" = "Unitazo laikrodis skuba ({0}). Laikas pataisytas.";

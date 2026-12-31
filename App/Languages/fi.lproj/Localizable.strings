@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "fi";
 "signal.hint" = "Mitä pidempi värillinen kenttä on, sitä lähempänä olet wc-istuinta.";
+"connect.auto" = "Yhdistä automaattisesti";
 "connect.oneThing" = "Jos sinulla on proxy, sammuta se ensin. Wc-istuin voi olla yhteydessä vain yhteen asiaan kerrallaan.";
 "connect.remote" = "Kaukosäädin ei toimi, kun appi on yhdistettynä.";
 "connect.title" = "Etsi wc-istuin";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, tallennetut viat";
 "clock.ahead" = "Kello edistää: {0}";
 "clock.behind" = "Kello jätättää: {0}";
-"clock.set" = "Wc-istuimen oma kello voi olla väärässä. Vertaa vikaa aikaan, jonka tiedät, ja korjaa kello tässä. Tämä muuttaa vain apissa näkyviä aikoja.";
+"clock.waiting" = "Wc-istuimella ja iPhonella on omat kellonsa. Ajat korjataan automaattisesti, kun uusi vika ilmenee yhteyden ollessa auki. Voit myös asettaa kellon itse.";
+"clock.set" = "Olet asettanut kellon itse. Appi ottaa sen hoitaakseen, kun se pystyy laskemaan eron.";
+"clock.failed" = "Appi ei pystynyt laskemaan eroa viimeisimmän vian perusteella. Aseta kello itse tai odota seuraavaa uutta vikaa.";
 "clock.none" = "Tässä mallissa ei ole kelloa, joten vioilla ei ole päivämäärää.";
 "clock.right" = "Wc-istuimen kello on oikeassa.";
 "clock.isAhead" = "Wc-istuimen kello edistää ({0}). Ajat on korjattu.";

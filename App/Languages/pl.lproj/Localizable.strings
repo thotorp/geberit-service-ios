@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "pl";
 "signal.hint" = "Im dłuższe kolorowe pole, tym bliżej toalety jesteś.";
+"connect.auto" = "Łącz automatycznie";
 "connect.oneThing" = "Jeśli masz proxy, najpierw je wyłącz. Toaleta może być połączona tylko z jednym urządzeniem naraz.";
 "connect.remote" = "Pilot nie działa, gdy aplikacja jest połączona.";
 "connect.title" = "Znajdź toaletę";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, zapisane usterki";
 "clock.ahead" = "Zegar się spieszy: {0}";
 "clock.behind" = "Zegar się spóźnia: {0}";
-"clock.set" = "Zegar toalety może źle chodzić. Porównaj usterkę z czasem, który znasz, i popraw zegar tutaj. To zmienia tylko czasy w aplikacji.";
+"clock.waiting" = "Toaleta i iPhone mają osobne zegary. Czasy są poprawiane automatycznie, gdy podczas połączenia pojawi się nowa usterka. Możesz też ustawić zegar samodzielnie.";
+"clock.set" = "Zegar ustawiono ręcznie. Aplikacja przejmie to, gdy będzie mogła obliczyć różnicę.";
+"clock.failed" = "Aplikacja nie mogła obliczyć różnicy po ostatniej usterce. Ustaw zegar samodzielnie lub poczekaj na następną nową usterkę.";
 "clock.none" = "Ten model nie ma zegara, więc usterki nie mają daty.";
 "clock.right" = "Zegar toalety chodzi dobrze.";
 "clock.isAhead" = "Zegar toalety się spieszy: {0}. Czasy zostały poprawione.";

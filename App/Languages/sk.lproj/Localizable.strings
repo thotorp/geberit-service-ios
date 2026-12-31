@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "sk";
 "signal.hint" = "Čím dlhšie je farebné pole, tým bližšie ste k toalete.";
+"connect.auto" = "Pripojiť automaticky";
 "connect.oneThing" = "Ak máte proxy, najprv toto zariadenie vypnite. Toaleta môže byť naraz pripojená len k jednému zariadeniu.";
 "connect.remote" = "Diaľkové ovládanie nefunguje, kým je aplikácia pripojená.";
 "connect.title" = "Nájsť toaletu";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, uložené poruchy";
 "clock.ahead" = "Hodiny idú dopredu: {0}";
 "clock.behind" = "Hodiny meškajú: {0}";
-"clock.set" = "Vlastné hodiny toalety môžu ísť nesprávne. Porovnajte niektorú poruchu s časom, ktorý poznáte, a opravte ho tu. Zmenia sa tým len časy v aplikácii.";
+"clock.waiting" = "Toaleta a iPhone majú každý svoje hodiny. Časy sa opravia automaticky, keď sa počas pripojenia objaví nová porucha. Hodiny môžete nastaviť aj sami.";
+"clock.set" = "Hodiny ste nastavili sami. Aplikácia ich prevezme, keď bude môcť vypočítať rozdiel.";
+"clock.failed" = "Aplikácii sa po poslednej poruche nepodarilo vypočítať rozdiel. Nastavte hodiny sami alebo počkajte na ďalšiu novú poruchu.";
 "clock.none" = "Tento model nemá hodiny, preto poruchy nemajú dátum.";
 "clock.right" = "Hodiny toalety idú správne.";
 "clock.isAhead" = "Hodiny toalety idú dopredu ({0}). Časy boli opravené.";

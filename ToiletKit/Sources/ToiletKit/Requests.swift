@@ -41,6 +41,8 @@ public struct ReadRequest: ToiletRequest, Equatable {
     public static let filter = ReadRequest("Filter", 0x59, [8, 0, 1, 2, 3, 7, 8, 9, 10, 0, 0, 0, 0])
     /// The toilet's own clock, generic parameter 19. Not known to answer on every model.
     public static let clock = ReadRequest("Clock", 0x57, [19])
+    /// The same clock asked for as a list, for a toilet that does not answer the first request.
+    public static let clockInList = ReadRequest("Clock in list", 0x59, parameterList([19]))
     /// The clock an app sets, generic parameter 11. Only for the log.
     public static let appClock = ReadRequest("App clock", 0x59, parameterList([11]))
     public static let registration = ReadRequest("Registration", 0x55)

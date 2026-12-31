@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "de";
 "signal.hint" = "Je länger das farbige Feld, desto näher bist du am WC.";
+"connect.auto" = "Automatisch verbinden";
 "connect.oneThing" = "Wenn du einen Proxy hast, schalte ihn zuerst aus. Das WC kann immer nur mit einem Gerät verbunden sein.";
 "connect.remote" = "Die Fernbedienung funktioniert nicht, solange die App verbunden ist.";
 "connect.title" = "WC suchen";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, gespeicherte Fehler";
 "clock.ahead" = "Die Uhr geht vor: {0}";
 "clock.behind" = "Die Uhr geht nach: {0}";
-"clock.set" = "Die eigene Uhr des WCs kann falsch gehen. Vergleiche einen Fehler mit einem Zeitpunkt, den du kennst, und korrigiere sie hier. Das ändert nur die Zeiten in der App.";
+"clock.waiting" = "Das WC und das iPhone haben getrennte Uhren. Die Zeiten werden automatisch korrigiert, wenn ein neuer Fehler auftritt, während du verbunden bist. Du kannst die Uhr auch selbst stellen.";
+"clock.set" = "Du hast die Uhr selbst gestellt. Die App übernimmt, sobald sie den Unterschied berechnen kann.";
+"clock.failed" = "Die App konnte den Unterschied nach dem letzten Fehler nicht berechnen. Stelle die Uhr selbst oder warte auf den nächsten neuen Fehler.";
 "clock.none" = "Dieses Modell hat keine Uhr, daher haben die Fehler kein Datum.";
 "clock.right" = "Die Uhr des WCs geht richtig.";
 "clock.isAhead" = "Die Uhr des WCs geht vor: {0}. Die Zeiten wurden korrigiert.";

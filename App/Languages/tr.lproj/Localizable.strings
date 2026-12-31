@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "tr";
 "signal.hint" = "Renkli alan ne kadar uzunsa klozete o kadar yakınsınız.";
+"connect.auto" = "Otomatik bağlan";
 "connect.oneThing" = "Proxy kullanıyorsanız önce onu kapatın. Klozet aynı anda yalnızca tek bir şeye bağlanabilir.";
 "connect.remote" = "Uygulama bağlıyken uzaktan kumanda çalışmaz.";
 "connect.title" = "Klozeti bul";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, kayıtlı arızalar";
 "clock.ahead" = "Saat {0} ileri";
 "clock.behind" = "Saat {0} geri";
-"clock.set" = "Klozetin kendi saati yanlış olabilir. Bir arızayı bildiğiniz bir zamanla karşılaştırın ve buradan düzeltin. Bu yalnızca uygulamadaki saatleri değiştirir.";
+"clock.waiting" = "Klozetin ve iPhone’un saatleri ayrıdır. Bağlıyken yeni bir arıza olduğunda saatler otomatik olarak düzeltilir. Saati kendiniz de ayarlayabilirsiniz.";
+"clock.set" = "Saati kendiniz ayarladınız. Uygulama farkı hesaplayabildiğinde bunu devralır.";
+"clock.failed" = "Uygulama son arızadan sonra farkı hesaplayamadı. Saati kendiniz ayarlayın veya bir sonraki yeni arızayı bekleyin.";
 "clock.none" = "Bu modelde saat yok, bu yüzden arızaların tarihi yok.";
 "clock.right" = "Klozetin saati doğru.";
 "clock.isAhead" = "Klozetin saati {0} ileri. Saatler düzeltildi.";

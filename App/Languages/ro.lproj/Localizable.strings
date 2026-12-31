@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "ro";
 "signal.hint" = "Cu cât câmpul colorat este mai lung, cu atât sunteți mai aproape de toaletă.";
+"connect.auto" = "Conectare automată";
 "connect.oneThing" = "Dacă aveți un proxy, opriți-l mai întâi. Toaleta poate fi conectată la un singur lucru odată.";
 "connect.remote" = "Telecomanda nu funcționează cât timp aplicația este conectată.";
 "connect.title" = "Găsiți toaleta";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, erori memorate";
 "clock.ahead" = "Ceasul este înainte cu {0}";
 "clock.behind" = "Ceasul este în urmă cu {0}";
-"clock.set" = "Ceasul propriu al toaletei poate fi greșit. Comparați o eroare cu o oră pe care o știți și corectați-l aici. Aceasta modifică numai orele din aplicație.";
+"clock.waiting" = "Toaleta și iPhone-ul au ceasuri separate. Orele se corectează automat când apare o eroare nouă în timp ce sunteți conectat. Puteți seta ceasul și manual.";
+"clock.set" = "Ați setat ceasul manual. Aplicația preia controlul când poate calcula diferența.";
+"clock.failed" = "Aplicația nu a putut calcula diferența după ultima eroare. Setați ceasul manual sau așteptați următoarea eroare nouă.";
 "clock.none" = "Acest model nu are ceas, așa că erorile nu au dată.";
 "clock.right" = "Ceasul toaletei este corect.";
 "clock.isAhead" = "Ceasul toaletei este înainte cu {0}. Orele au fost corectate.";

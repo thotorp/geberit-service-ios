@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "vi";
 "signal.hint" = "Dải màu càng dài thì bạn càng ở gần bồn cầu.";
+"connect.auto" = "Tự động kết nối";
 "connect.oneThing" = "Nếu bạn có proxy, hãy tắt nó trước. Bồn cầu chỉ có thể kết nối với một thiết bị tại một thời điểm.";
 "connect.remote" = "Điều khiển từ xa không hoạt động khi ứng dụng đang kết nối.";
 "connect.title" = "Tìm bồn cầu";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, các lỗi đã lưu";
 "clock.ahead" = "Đồng hồ chạy nhanh {0}";
 "clock.behind" = "Đồng hồ chạy chậm {0}";
-"clock.set" = "Đồng hồ riêng của bồn cầu có thể sai. Hãy so sánh một lỗi với thời điểm bạn biết và chỉnh lại tại đây. Việc này chỉ thay đổi thời gian trong ứng dụng.";
+"clock.waiting" = "Bồn cầu và iPhone có đồng hồ riêng. Thời gian được tự động chỉnh lại khi có lỗi mới trong lúc bạn đang kết nối. Bạn cũng có thể tự chỉnh đồng hồ.";
+"clock.set" = "Bạn đã tự chỉnh đồng hồ. Ứng dụng sẽ tự làm việc này khi tính được độ chênh lệch.";
+"clock.failed" = "Ứng dụng không tính được độ chênh lệch sau lỗi gần nhất. Hãy tự chỉnh đồng hồ hoặc chờ lỗi mới tiếp theo.";
 "clock.none" = "Mẫu này không có đồng hồ nên các lỗi không có ngày.";
 "clock.right" = "Đồng hồ của bồn cầu chạy đúng.";
 "clock.isAhead" = "Đồng hồ của bồn cầu chạy nhanh {0}. Thời gian đã được chỉnh lại.";

@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "ms";
 "signal.hint" = "Lebih panjang medan berwarna, lebih dekat anda dengan tandas.";
+"connect.auto" = "Sambung secara automatik";
 "connect.oneThing" = "Jika anda ada proksi, matikannya dahulu. Tandas hanya boleh disambungkan kepada satu peranti pada satu masa.";
 "connect.remote" = "Alat kawalan jauh tidak berfungsi semasa app disambungkan.";
 "connect.title" = "Cari tandas";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, kerosakan yang disimpan";
 "clock.ahead" = "Jam cepat {0}";
 "clock.behind" = "Jam lambat {0}";
-"clock.set" = "Jam tandas sendiri mungkin salah. Bandingkan satu kerosakan dengan masa yang anda tahu, dan betulkannya di sini. Ini hanya mengubah masa dalam app.";
+"clock.waiting" = "Tandas dan iPhone mempunyai jam yang berasingan. Masa dibetulkan secara automatik apabila ada kerosakan baharu semasa app disambungkan. Anda juga boleh menetapkan jam sendiri.";
+"clock.set" = "Anda telah menetapkan jam sendiri. App akan mengambil alih apabila ia dapat mengira perbezaannya.";
+"clock.failed" = "App tidak dapat mengira perbezaan selepas kerosakan terakhir. Tetapkan jam sendiri, atau tunggu kerosakan baharu yang seterusnya.";
 "clock.none" = "Model ini tiada jam, jadi kerosakan tiada tarikh.";
 "clock.right" = "Jam tandas adalah betul.";
 "clock.isAhead" = "Jam tandas cepat {0}. Masa telah dibetulkan.";

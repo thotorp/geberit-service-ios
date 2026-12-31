@@ -143,22 +143,33 @@ final class ToiletStore: ObservableObject {
     }
     /// The same in seconds, when the toilet tells it itself.
     @Published private(set) var measuredSecondsAhead: TimeInterval?
+    /// Otherwise worked out here, from new faults after a shower or the dryer.
+    @Published private(set) var foundClock = FoundClock()
+    private var clockFinder = ClockFinder()
+    /// The faults of the last reading since the toilet was connected.
+    private var lastFaults: Set<ErrorEvent>?
+    /// When to look for a new fault, a while after a shower or the dryer has stopped.
+    private var faultsDue: Date?
+    /// A shower or the dryer has just begun: what is in the list now does not come from it.
+    private var isRunNew = false
 
     @Published private(set) var log: [String] = []
 
     private let link = ToiletLink()
     private var pollTask: Task<Void, Never>?
     private var isLeaving = false
-    private var chosenToilet: UUID?
-    /// The toilet to connect to again when the owner has only been in another app for a moment.
-    private var returnTo: (toilet: UUID, until: Date)?
-    private static let returnTime: TimeInterval = 5 * 60
+    static let connectsByItselfKey = "connectsByItself"
+    private static let lastToiletKey = "lastToilet"
+    /// The app was just opened. Only then may it connect by itself, and only once.
+    private var isJustOpened = true
     /// The adjustment was begun over this connection, and the toilet has said so. Only then may
     /// the part be moved: outside an adjustment a step may change the stored position itself.
     @Published private(set) var canMovePart = false
     /// The last one that could be read: a single missing answer must not hide the end.
     private var lastDescalingNumber = 0
     private static let maximumLogLines = 500
+    /// A fault is in the list some seconds after the shower it belongs to.
+    private static let faultDelay: TimeInterval = 30
 
     init() {
         // The link calls back on the main queue only.
@@ -168,7 +179,7 @@ final class ToiletStore: ObservableObject {
         link.onFound = { [weak self] toilets in
             MainActor.assumeIsolated {
                 self?.found = toilets
-                self?.returnIfPossible()
+                self?.connectByItself()
             }
         }
         #if targetEnvironment(simulator)
@@ -199,32 +210,31 @@ final class ToiletStore: ObservableObject {
 
     func connect(_ toilet: FoundToilet) {
         connectMessage = nil
-        chosenToilet = toilet.id
-        // One attempt only: if it fails, the owner chooses.
-        returnTo = nil
+        isJustOpened = false
         link.connect(toilet.id)
     }
 
-    private func returnIfPossible() {
-        guard let returnTo, linkState == .searching, !isLeaving else { return }
-        guard Date() < returnTo.until else {
-            self.returnTo = nil
+    /// To the toilet that was used last, if the owner has chosen that.
+    private func connectByItself() {
+        guard isJustOpened, linkState == .searching, !isLeaving else { return }
+        guard UserDefaults.standard.bool(forKey: Self.connectsByItselfKey) else {
+            // So that nothing happens at once when the switch is turned on.
+            isJustOpened = false
             return
         }
-        if let toilet = found.first(where: { $0.id == returnTo.toilet }) { connect(toilet) }
+        let last = UserDefaults.standard.string(forKey: Self.lastToiletKey)
+        if let toilet = found.first(where: { $0.id.uuidString == last }) { connect(toilet) }
     }
 
-    /// The app is put away: lets go, but connects again if the owner is soon back.
-    func leaveForNow() {
-        if !isLeaving, isConnected || linkState == .connecting, let chosenToilet {
-            returnTo = (chosenToilet, Date().addingTimeInterval(Self.returnTime))
-        }
+    /// The app was put away. The next time it is shown counts as opened.
+    func putAway() {
+        isJustOpened = true
         letGo()
     }
 
     /// The owner is finished with the toilet.
     func leave() {
-        returnTo = nil
+        isJustOpened = false
         letGo()
     }
 
@@ -268,6 +278,8 @@ final class ToiletStore: ObservableObject {
             if !isLeaving { Task { search() } }
         }
         guard state == .ready else { return }
+        // Only now has it been used: a failed attempt must not be repeated at the next opening.
+        if let toilet = link.toilet { UserDefaults.standard.set(toilet.uuidString, forKey: Self.lastToiletKey) }
         clearReadings()
         pollTask = Task { [weak self] in await self?.readEverythingThenFollow() }
     }
@@ -296,6 +308,11 @@ final class ToiletStore: ObservableObject {
         seenFaults = nil
         settingMessage = nil
         measuredSecondsAhead = nil
+        foundClock = FoundClock()
+        clockFinder = ClockFinder()
+        lastFaults = nil
+        faultsDue = nil
+        isRunNew = false
         lastDescalingNumber = 0
         canMovePart = false
         unfinished = UnfinishedWork()
@@ -323,6 +340,7 @@ final class ToiletStore: ObservableObject {
             try? await Task.sleep(for: .seconds(isClose ? 1 : 3))
             guard !Task.isCancelled else { return }
             await readStatus()
+            await lookForNewFaults()
         }
     }
 
@@ -332,6 +350,7 @@ final class ToiletStore: ObservableObject {
         identification = await reading(ReadRequest.identification) { try Identification(answer: $0) }
         restoreUnfinishedWork()
         restoreSeenFaults()
+        restoreFoundClock()
         firmware = await reading(ReadRequest.firmware) { try FirmwareVersions(answer: $0) }
         commissioningDate = await reading(ReadRequest.commissioningDate) { answer in
             String(decoding: answer.filter { $0 != 0 }, as: UTF8.self)
@@ -340,13 +359,20 @@ final class ToiletStore: ObservableObject {
 
     func readStatus() async {
         status = await reading(ReadRequest.status) { try ToiletStatus(answer: $0) }
-        guard let status = status.value else { return }
+        guard let status = status.value else {
+            clockFinder.lost()
+            return
+        }
+        if clockFinder.follow(shower: status.analShower || status.ladyShower, dryer: status.dryer, at: Date()) {
+            faultsDue = Date().addingTimeInterval(Self.faultDelay)
+        }
         if isSeated != status.userDetected {
             isSeated = status.userDetected
             // The next visit can be somebody else's.
             session = [:]
             seatLevel = nil
         }
+        if status.isBusy, running == nil { isRunNew = true }
         running = RemoteFunction.allCases.first { $0.isRunning(in: status) }
         if let expected = expectedUse, expected.until < Date() || expected.function == running { expectedUse = nil }
         let now = status.descalingNumber
@@ -424,24 +450,85 @@ final class ToiletStore: ObservableObject {
         guard !errors.isLoading else { return }
         errors = .loading
         await readClock()
-        errors = await pages({ ReadRequest.errorHistory(page: $0) }) { try History.errors(answer: $0) }
+        errors = await readFaults()
         // What is there the first time counts as seen.
         if seenFaults == nil { faultsAreSeen() }
+    }
+
+    /// When a shower or the dryer begins, and a while after it. What is shown stays there meanwhile.
+    private func lookForNewFaults() async {
+        let hasEnded = faultsDue.map { $0 < Date() } == true && status.value?.isBusy == false
+        guard isRunNew || hasEnded else { return }
+        // Being read just now: the next round.
+        guard case .value = errors else { return }
+        isRunNew = false
+        if hasEnded { faultsDue = nil }
+        let faults = await readFaults()
+        if case .value = faults, case .value = errors { errors = faults }
+    }
+
+    private func readFaults() async -> Reading<[ErrorEvent]> {
+        let askedAt = Date()
+        let faults = await pages({ ReadRequest.errorHistory(page: $0) }) { try History.errors(answer: $0) }
+        guard case .value(let list) = faults else { return faults }
+        let fresh = lastFaults.map { last in list.filter { !last.contains($0) } } ?? []
+        lastFaults = Set(list)
+        guard model.hasClock, measuredSecondsAhead == nil else { return faults }
+        let clock = clockFinder.learn(fresh, askedAt: askedAt, known: foundClock)
+        if clock != foundClock {
+            foundClock = clock
+            if let foundClockKey { UserDefaults.standard.set(try? JSONEncoder().encode(clock), forKey: foundClockKey) }
+        }
+        return faults
+    }
+
+    private var foundClockKey: String? { identification.value.map { "foundClock.\($0.serialNumber)" } }
+
+    private func restoreFoundClock() {
+        guard let foundClockKey, let data = UserDefaults.standard.data(forKey: foundClockKey) else { return }
+        foundClock = (try? JSONDecoder().decode(FoundClock.self, from: data)) ?? FoundClock()
     }
 
     private func readClock() async {
         guard model.hasClock else { return }
         let ahead = await reading(ReadRequest.clock) { try ToiletClock.secondsAhead(answer: $0, now: Date()) }
-        measuredSecondsAhead = ahead.value ?? nil
+        var seconds = ahead.value ?? nil
+        if seconds == nil {
+            let listed = await reading(ReadRequest.clockInList) {
+                try ToiletClock.secondsAhead(listAnswer: $0, now: Date())
+            }
+            seconds = listed.value ?? nil
+        }
+        measuredSecondsAhead = seconds
         _ = await reading(ReadRequest.appClock) { $0.count }
     }
 
-    var secondsAhead: TimeInterval { measuredSecondsAhead ?? TimeInterval(minutesAhead * 60) }
+    /// Where the correction of the times comes from.
+    enum ClockState {
+        /// The toilet says what its clock is, or the app has worked it out.
+        case known
+        /// The owner has set it.
+        case set
+        /// The last new fault could not be compared.
+        case failed
+        /// For a new fault.
+        case waiting
+    }
+
+    var clockState: ClockState {
+        if measuredSecondsAhead ?? foundClock.secondsAhead != nil { return .known }
+        if minutesAhead != 0 { return .set }
+        return foundClock.hasFailed ? .failed : .waiting
+    }
+
+    var secondsAhead: TimeInterval {
+        measuredSecondsAhead ?? foundClock.secondsAhead ?? TimeInterval(minutesAhead * 60)
+    }
 
     /// How the times are corrected. nil while nobody knows whether the toilet's clock is right.
     var clockNote: String? {
         guard model.hasClock else { return tr("clock.none") }
-        if measuredSecondsAhead == nil, minutesAhead == 0 { return nil }
+        if clockState == .waiting || clockState == .failed { return nil }
         let minutes = Int((abs(secondsAhead) / 60).rounded())
         guard minutes > 0 else { return tr("clock.right") }
         return tr(secondsAhead > 0 ? "clock.isAhead" : "clock.isBehind", Texts.minutes(minutes))
@@ -1105,7 +1192,12 @@ extension ToiletStore {
             14: 903, 15: 1388, 17: 9, 18: 1290, 19: 41, 20: 310, 21: 254, 22: 12, 23: 0, 24: 27, 25: 11
         ])
         durations = Example.durations
-        measuredSecondsAhead = 0
+        measuredSecondsAhead = page.hasPrefix("log") ? nil : 0
+        minutesAhead = page == "log-set" ? 25 : 0
+        if page == "log-found" { measuredSecondsAhead = 1500 }
+        if page == "log-failed" {
+            foundClock = clockFinder.learn(Example.faults, askedAt: Date(), known: foundClock)
+        }
         if page == "report-long" || page == "report-short" {
             errors = .value(Example.manyFaults)
             measuredSecondsAhead = 1500

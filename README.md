@@ -70,7 +70,8 @@ Settings, maintenance step by step, and the other pages:
   arm, position of the lid and the two arms, lid calibration, demonstration mode and statistics
 - **Troubleshooting**: the faults the toilet has stored, with date, possible cause and measure, and
   a list to share. Common symptoms with things to check. A log of faults and descalings, day by day.
-  New faults are marked until you have seen them
+  New faults are marked until you have seen them. If the toilet's clock is wrong, the times can be
+  corrected
 - **Settings**: showers, dryer, orientation light, odour extraction, lid and seat heating, for the
   basic profile and for each of the user profiles 1 to 4
 - **Service report**: device information, maintenance data, statistics and the log in one PDF. A
@@ -93,8 +94,8 @@ The app talks directly to the toilet. There is nothing in between, and nothing t
 Three behaviours worth knowing:
 
 - **One connection at a time.** The toilet accepts one Bluetooth connection, and its own remote is
-  dead while the app is connected. The app lets go when you leave it, and connects
-  again by itself if you are back within five minutes.
+  dead while the app is connected. The app lets go when you leave it. If you switch
+  on **Connect automatically**, it connects to the toilet you used last when you open it again.
 - **Verified writes.** Every setting is read back from the toilet after it is changed.
 - **Nothing is repeated.** A command is never sent again by itself.
 

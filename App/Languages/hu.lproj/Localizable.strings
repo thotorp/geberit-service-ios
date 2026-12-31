@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "hu";
 "signal.hint" = "Minél hosszabb a színes mező, annál közelebb van a WC-hez.";
+"connect.auto" = "Automatikus csatlakozás";
 "connect.oneThing" = "Ha van proxyja, először azt kapcsolja ki. A WC egyszerre csak egy dologhoz csatlakozhat.";
 "connect.remote" = "A távirányító nem működik, amíg az app csatlakozik.";
 "connect.title" = "WC keresése";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, tárolt hibák";
 "clock.ahead" = "Az óra siet: {0}";
 "clock.behind" = "Az óra késik: {0}";
-"clock.set" = "A WC saját órája rosszul járhat. Hasonlítson össze egy hibát egy ismert időponttal, és javítsa itt. Ez csak az appban látható időpontokat módosítja.";
+"clock.waiting" = "A WC-nek és az iPhone-nak külön órája van. Az app automatikusan kijavítja az időpontokat, ha a kapcsolat alatt új hiba keletkezik. Az órát saját maga is beállíthatja.";
+"clock.set" = "Az órát saját maga állította be. Az app átveszi, amint ki tudja számítani az eltérést.";
+"clock.failed" = "Az app nem tudta kiszámítani az eltérést a legutóbbi hiba után. Állítsa be az órát saját maga, vagy várja meg a következő új hibát.";
 "clock.none" = "Ennek a modellnek nincs órája, ezért a hibáknak nincs dátumuk.";
 "clock.right" = "A WC órája pontos.";
 "clock.isAhead" = "A WC órája siet ({0}). Az időpontok ki vannak javítva.";

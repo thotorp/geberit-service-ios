@@ -15,7 +15,7 @@ struct FaultsView: View {
     }
 
     @EnvironmentObject private var store: ToiletStore
-    @State private var part = Example.page == "symptoms" ? Part.symptoms : Example.page == "log" ? .log : .codes
+    @State private var part = Example.page == "symptoms" ? Part.symptoms : Example.page?.hasPrefix("log") == true ? .log : .codes
     @State private var openCode: Int? = Example.isShown ? 0x040B : nil
 
     var body: some View {
@@ -181,16 +181,7 @@ private struct FaultLog: View {
     @ScaledMetric(relativeTo: .subheadline) private var timeWidth = 64
 
     var body: some View {
-        if store.model.hasClock, store.measuredSecondsAhead == nil {
-            Section {
-                Stepper(
-                    tr(store.minutesAhead < 0 ? "clock.behind" : "clock.ahead", Texts.minutes(abs(store.minutesAhead))),
-                    value: $store.minutesAhead, in: -720...720
-                )
-            } footer: {
-                Text(tr("clock.set"))
-            }
-        }
+        if store.model.hasClock, store.errors.value?.isEmpty != true { clock }
         state(of: store.errors, absent: "faults.notStored") { await store.readErrors() }
         state(of: store.descalings) { await store.readDescalings() }
         let entries = store.logEntries
@@ -206,9 +197,26 @@ private struct FaultLog: View {
             Section {
                 ShareLink(tr("faults.shareAll"), item: Texts.share(entries, model: store.model))
                     .disabled(store.errors.isLoading || store.descalings.isLoading)
-            } footer: {
-                if let note = store.clockNote { Text(note) }
             }
+        }
+    }
+
+    /// How the toilet's clock stands, and the minutes to set until the app knows them.
+    @ViewBuilder private var clock: some View {
+        if store.clockState == .known {
+            if let note = store.clockNote { Section { Text(note).font(.subheadline) } }
+        } else {
+            // One place for all the states: in a branch of its own the field would be made anew,
+            // and lose the keyboard, as soon as the first digit changes the state.
+            Section { ClockSetting() } footer: { Text(clockHint) }
+        }
+    }
+
+    private var clockHint: String {
+        switch store.clockState {
+        case .set: return tr("clock.set")
+        case .failed: return tr("clock.failed")
+        case .known, .waiting: return tr("clock.waiting")
         }
     }
 
@@ -248,5 +256,67 @@ private struct FaultLog: View {
         case .notRead, .loading:
             Section { HStack { Text(tr("common.loading")); Spacer(); ProgressView() } }
         }
+    }
+}
+
+/// The minutes the toilet's clock is wrong: typed, or with minus and plus.
+private struct ClockSetting: View {
+    @EnvironmentObject private var store: ToiletStore
+    @State private var typed = ""
+    /// What was set when the typing began: an empty field goes back to it.
+    @State private var before = 0
+    @FocusState private var isTyping: Bool
+
+    private var number: String { abs(store.minutesAhead).formatted() }
+    private var label: String {
+        tr(store.minutesAhead < 0 ? "clock.behind" : "clock.ahead", Texts.minutes(abs(store.minutesAhead)))
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(label)
+            HStack {
+                TextField(number, text: $typed)
+                    .keyboardType(.numberPad)
+                    .multilineTextAlignment(.center)
+                    .textFieldStyle(.roundedBorder)
+                    .frame(width: 88)
+                    .focused($isTyping)
+                    .accessibilityLabel(label)
+                Spacer()
+                Stepper(label, value: $store.minutesAhead, in: -720...720).labelsHidden()
+            }
+        }
+        .onAppear { typed = number }
+        .onChange(of: isTyping) {
+            if isTyping { before = store.minutesAhead }
+            typed = isTyping ? "" : number
+        }
+        .onChange(of: typed) { take() }
+        // With minus or plus, or past the limit: the field follows. An empty one shows it by itself.
+        .onChange(of: store.minutesAhead) { if let value, value != abs(store.minutesAhead) { typed = number } }
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button(tr("common.ok")) { isTyping = false }
+            }
+        }
+    }
+
+    /// nil while the field is empty: that is not a zero yet.
+    private var value: Int? {
+        let digits = typed.compactMap(\.wholeNumberValue).prefix(4)
+        return digits.isEmpty ? nil : digits.reduce(0) { $0 * 10 + $1 }
+    }
+
+    /// The way the clock is wrong stays: ahead, unless minus has gone below zero.
+    private func take() {
+        guard let value else {
+            if isTyping, store.minutesAhead != before { store.minutesAhead = before }
+            return
+        }
+        guard value != abs(store.minutesAhead) else { return }
+        store.minutesAhead = (store.minutesAhead < 0 ? -1 : 1) * min(value, 720)
+        if value > 720 { typed = number }
     }
 }

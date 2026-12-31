@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "hr";
 "signal.hint" = "Što je obojeno polje dulje, to ste bliže WC-u.";
+"connect.auto" = "Automatsko povezivanje";
 "connect.oneThing" = "Ako imate proxy, prvo ga isključite. WC može istodobno biti povezan samo s jednim uređajem.";
 "connect.remote" = "Daljinski upravljač ne radi dok je aplikacija povezana.";
 "connect.title" = "Pronađi WC";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, spremljene greške";
 "clock.ahead" = "Sat ide naprijed: {0}";
 "clock.behind" = "Sat kasni: {0}";
-"clock.set" = "Vlastiti sat WC-a može biti netočan. Usporedite neku grešku s vremenom koje znate i ispravite ga ovdje. Time se mijenjaju samo vremena u aplikaciji.";
+"clock.waiting" = "WC i iPhone imaju svaki svoj sat. Vremena se automatski ispravljaju kad se pojavi nova greška dok ste povezani. Sat možete namjestiti i sami.";
+"clock.set" = "Sat ste namjestili sami. Aplikacija će to preuzeti kad bude mogla izračunati razliku.";
+"clock.failed" = "Aplikacija nije mogla izračunati razliku nakon posljednje greške. Namjestite sat sami ili pričekajte sljedeću novu grešku.";
 "clock.none" = "Ovaj model nema sat pa greške nemaju datum.";
 "clock.right" = "Sat WC-a je točan.";
 "clock.isAhead" = "Sat WC-a ide naprijed ({0}). Vremena su ispravljena.";

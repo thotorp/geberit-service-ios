@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "pt-BR";
 "signal.hint" = "Quanto mais longa a faixa colorida, mais perto você está do vaso sanitário.";
+"connect.auto" = "Conectar automaticamente";
 "connect.oneThing" = "Se você tem um proxy, desligue-o primeiro. O vaso só pode estar conectado a uma coisa por vez.";
 "connect.remote" = "O controle remoto não funciona enquanto o app está conectado.";
 "connect.title" = "Encontrar o vaso sanitário";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, falhas armazenadas";
 "clock.ahead" = "O relógio está adiantado {0}";
 "clock.behind" = "O relógio está atrasado {0}";
-"clock.set" = "O relógio do vaso pode estar errado. Compare uma falha com um horário que você conhece e corrija aqui. Isso altera apenas os horários no app.";
+"clock.waiting" = "O vaso e o iPhone têm relógios diferentes. Os horários são corrigidos automaticamente quando ocorre uma nova falha enquanto você está conectado. Você também pode acertar o relógio manualmente.";
+"clock.set" = "Você acertou o relógio manualmente. O app assume quando conseguir calcular a diferença.";
+"clock.failed" = "O app não conseguiu calcular a diferença após a última falha. Acerte o relógio manualmente ou aguarde a próxima falha nova.";
 "clock.none" = "Este modelo não tem relógio, por isso as falhas não têm data.";
 "clock.right" = "O relógio do vaso está certo.";
 "clock.isAhead" = "O relógio do vaso está adiantado {0}. Os horários foram corrigidos.";

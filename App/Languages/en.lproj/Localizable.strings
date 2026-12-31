@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "en";
 "signal.hint" = "The longer the coloured field, the closer you are to the toilet.";
+"connect.auto" = "Connect automatically";
 "connect.oneThing" = "If you have a proxy, switch it off first. The toilet can only be connected to one thing at a time.";
 "connect.remote" = "The remote control does not work while the app is connected.";
 "connect.title" = "Find the toilet";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, stored faults";
 "clock.ahead" = "The clock is ahead by {0}";
 "clock.behind" = "The clock is behind by {0}";
-"clock.set" = "The toilet's own clock can be wrong. Compare a fault with a time you know, and correct it here. This only changes the times in the app.";
+"clock.waiting" = "The toilet and the iPhone have separate clocks. The times are corrected automatically when a new fault comes while you are connected. You can also set the clock yourself.";
+"clock.set" = "You have set the clock yourself. The app takes over when it can work out the difference.";
+"clock.failed" = "The app could not work out the difference from the last fault. Set the clock yourself, or wait for the next new fault.";
 "clock.none" = "This model has no clock, so the faults have no date.";
 "clock.right" = "The toilet's clock is right.";
 "clock.isAhead" = "The toilet's clock is ahead by {0}. The times have been corrected.";

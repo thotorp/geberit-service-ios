@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "fr";
 "signal.hint" = "Plus la zone colorée est longue, plus vous êtes près du WC.";
+"connect.auto" = "Se connecter automatiquement";
 "connect.oneThing" = "Si vous avez un proxy, éteignez-le d'abord. Le WC ne peut être connecté qu'à un seul appareil à la fois.";
 "connect.remote" = "La télécommande ne fonctionne pas tant que l'app est connectée.";
 "connect.title" = "Trouver le WC";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, pannes enregistrées";
 "clock.ahead" = "L'horloge avance de {0}";
 "clock.behind" = "L'horloge retarde de {0}";
-"clock.set" = "L'horloge du WC peut être déréglée. Comparez une panne avec une heure que vous connaissez et corrigez l'écart ici. Cela ne modifie que les heures dans l'app.";
+"clock.waiting" = "Le WC et l'iPhone ont chacun leur horloge. Les heures sont corrigées automatiquement lorsqu'une nouvelle panne survient pendant que vous êtes connecté. Vous pouvez aussi régler l'horloge vous-même.";
+"clock.set" = "Vous avez réglé l'horloge vous-même. L'app prendra le relais dès qu'elle pourra calculer l'écart.";
+"clock.failed" = "L'app n'a pas pu calculer l'écart après la dernière panne. Réglez l'horloge vous-même ou attendez la prochaine nouvelle panne.";
 "clock.none" = "Ce modèle n'a pas d'horloge, les pannes n'ont donc pas de date.";
 "clock.right" = "L'horloge du WC est à l'heure.";
 "clock.isAhead" = "L'horloge du WC avance de {0}. Les heures ont été corrigées.";

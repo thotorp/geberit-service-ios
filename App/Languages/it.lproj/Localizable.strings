@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "it";
 "signal.hint" = "Più lungo è il campo colorato, più sei vicino al WC.";
+"connect.auto" = "Collega automaticamente";
 "connect.oneThing" = "Se hai un proxy, spegnilo prima. Il WC può essere collegato a un solo dispositivo alla volta.";
 "connect.remote" = "Il telecomando non funziona mentre l'app è connessa.";
 "connect.title" = "Trova il WC";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, guasti memorizzati";
 "clock.ahead" = "L'orologio è avanti di {0}";
 "clock.behind" = "L'orologio è indietro di {0}";
-"clock.set" = "L'orologio del WC può essere sbagliato. Confronta un guasto con un orario che conosci e correggi l'orologio qui. Questo cambia solo gli orari nell'app.";
+"clock.waiting" = "Il WC e l'iPhone hanno orologi separati. Gli orari vengono corretti automaticamente quando si verifica un nuovo guasto mentre sei connesso. Puoi anche regolare tu l'orologio.";
+"clock.set" = "Hai regolato tu l'orologio. L'app se ne occuperà quando potrà calcolare la differenza.";
+"clock.failed" = "L'app non è riuscita a calcolare la differenza dopo l'ultimo guasto. Regola tu l'orologio oppure attendi il prossimo nuovo guasto.";
 "clock.none" = "Questo modello non ha un orologio, quindi i guasti non hanno una data.";
 "clock.right" = "L'orologio del WC è esatto.";
 "clock.isAhead" = "L'orologio del WC è avanti di {0}. Gli orari sono stati corretti.";

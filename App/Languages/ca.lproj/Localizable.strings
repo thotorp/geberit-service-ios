@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "ca";
 "signal.hint" = "Com més llarga és la franja de color, més a prop ets del vàter.";
+"connect.auto" = "Connecta automàticament";
 "connect.oneThing" = "Si tens un proxy, apaga’l primer. El vàter només pot estar connectat a una cosa alhora.";
 "connect.remote" = "El comandament a distància no funciona mentre l’app està connectada.";
 "connect.title" = "Troba el vàter";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, avaries desades";
 "clock.ahead" = "El rellotge va avançat {0}";
 "clock.behind" = "El rellotge va endarrerit {0}";
-"clock.set" = "El rellotge del vàter pot anar malament. Compara una avaria amb una hora que coneguis i corregeix-lo aquí. Això només canvia les hores a l’app.";
+"clock.waiting" = "El vàter i l’iPhone tenen rellotges diferents. Les hores es corregeixen automàticament quan hi ha una avaria nova mentre estàs connectat. També pots ajustar el rellotge tu mateix.";
+"clock.set" = "Has ajustat el rellotge tu mateix. L’app se n’encarregarà quan pugui calcular la diferència.";
+"clock.failed" = "L’app no ha pogut calcular la diferència després de l’última avaria. Ajusta el rellotge tu mateix o espera la pròxima avaria nova.";
 "clock.none" = "Aquest model no té rellotge i, per això, les avaries no tenen data.";
 "clock.right" = "El rellotge del vàter va a l’hora.";
 "clock.isAhead" = "El rellotge del vàter va avançat {0}. Les hores s’han corregit.";

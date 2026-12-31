@@ -27,7 +27,7 @@ struct ExampleView: View {
         case "filter": FilterView()
         case "backup": BackupView()
         case "statistics": StatisticsView()
-        case "faults", "symptoms", "log": FaultsView()
+        case "faults", "symptoms", "log", "log-set", "log-failed", "log-found": FaultsView()
         case "settings": SettingsView()
         case "guides": GuidesView()
         default: HomeView()

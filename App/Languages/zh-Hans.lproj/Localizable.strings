@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "zh-Hans";
 "signal.hint" = "彩色条越长，表示你离马桶越近。";
+"connect.auto" = "自动连接";
 "connect.oneThing" = "如果你有代理，请先将其关闭。马桶一次只能与一个设备连接。";
 "connect.remote" = "App 连接期间，遥控器无法使用。";
 "connect.title" = "查找马桶";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}，已存储的故障";
 "clock.ahead" = "时钟快了 {0}";
 "clock.behind" = "时钟慢了 {0}";
-"clock.set" = "马桶自己的时钟可能不准。请将某个故障与你知道的时间进行比较，并在此处校正。这只会更改 App 中的时间。";
+"clock.waiting" = "马桶和 iPhone 各有自己的时钟。连接期间出现新故障时，时间会自动校正。你也可以自行设置时钟。";
+"clock.set" = "你已自行设置时钟。App 能够计算出差值后会自动接管。";
+"clock.failed" = "App 无法根据上一次故障计算出差值。请自行设置时钟，或等待下一次新故障。";
 "clock.none" = "此型号没有时钟，因此故障没有日期。";
 "clock.right" = "马桶的时钟准确。";
 "clock.isAhead" = "马桶的时钟快了 {0}。时间已校正。";

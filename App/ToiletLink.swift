@@ -76,6 +76,8 @@ final class ToiletLink: NSObject {
     private(set) var state: LinkState = .idle {
         didSet { if state != oldValue { onState?(state) } }
     }
+    /// The toilet that is connected, or being connected to.
+    var toilet: UUID? { peripheral?.identifier }
 
     // MARK: Search and connect
 

@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "id";
 "signal.hint" = "Makin panjang bidang berwarna, makin dekat Anda dengan toilet.";
+"connect.auto" = "Hubungkan otomatis";
 "connect.oneThing" = "Jika Anda memakai proxy, matikan dulu. Toilet hanya dapat terhubung ke satu perangkat pada satu waktu.";
 "connect.remote" = "Remote control tidak berfungsi selama app terhubung.";
 "connect.title" = "Temukan toilet";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, gangguan tersimpan";
 "clock.ahead" = "Jam terlalu cepat {0}";
 "clock.behind" = "Jam terlambat {0}";
-"clock.set" = "Jam toilet sendiri bisa salah. Bandingkan satu gangguan dengan waktu yang Anda ketahui, lalu perbaiki di sini. Ini hanya mengubah waktu di app.";
+"clock.waiting" = "Toilet dan iPhone memiliki jam yang terpisah. Waktu dikoreksi secara otomatis saat ada gangguan baru ketika Anda terhubung. Anda juga dapat mengatur jam sendiri.";
+"clock.set" = "Anda telah mengatur jam sendiri. App akan mengambil alih saat dapat menghitung selisihnya.";
+"clock.failed" = "App tidak dapat menghitung selisih setelah gangguan terakhir. Atur jam sendiri, atau tunggu gangguan baru berikutnya.";
 "clock.none" = "Model ini tidak memiliki jam, jadi gangguan tidak bertanggal.";
 "clock.right" = "Jam toilet sudah benar.";
 "clock.isAhead" = "Jam toilet terlalu cepat {0}. Waktu sudah dikoreksi.";

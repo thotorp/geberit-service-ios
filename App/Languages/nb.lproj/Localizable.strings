@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "nb";
 "signal.hint" = "Jo lengre felt, jo nærmere er du toalettet.";
+"connect.auto" = "Koble til automatisk";
 "connect.oneThing" = "Har du en proxy, må den slås av først. Toalettet kan bare være koblet til én ting om gangen.";
 "connect.remote" = "Fjernkontrollen virker ikke mens appen er koblet til.";
 "connect.title" = "Finn toalettet";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, lagrede feil";
 "clock.ahead" = "Klokken går {0} foran";
 "clock.behind" = "Klokken går {0} etter";
-"clock.set" = "Toalettets egen klokke kan gå feil. Sammenlign en feil med et tidspunkt du vet, og rett her. Dette endrer bare tidene i appen.";
+"clock.waiting" = "Toalettet og iPhonen har hver sin klokke. Tidene rettes automatisk når det kommer en ny feil mens du er tilkoblet. Du kan også stille klokken selv.";
+"clock.set" = "Du har stilt klokken selv. Appen overtar når den kan regne ut forskjellen.";
+"clock.failed" = "Appen klarte ikke å regne ut forskjellen etter den siste feilen. Still klokken selv, eller vent på neste nye feil.";
 "clock.none" = "Denne modellen har ingen klokke, så feilene har ingen dato.";
 "clock.right" = "Toalettets klokke går riktig.";
 "clock.isAhead" = "Toalettets klokke går {0} foran. Tidene er rettet.";

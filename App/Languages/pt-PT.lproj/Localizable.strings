@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "pt-PT";
 "signal.hint" = "Quanto mais comprida for a faixa colorida, mais perto está da sanita.";
+"connect.auto" = "Ligar automaticamente";
 "connect.oneThing" = "Se tiver um proxy, desligue-o primeiro. A sanita só pode estar ligada a uma coisa de cada vez.";
 "connect.remote" = "O telecomando não funciona enquanto a app estiver ligada.";
 "connect.title" = "Encontrar a sanita";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, falhas guardadas";
 "clock.ahead" = "O relógio está adiantado {0}";
 "clock.behind" = "O relógio está atrasado {0}";
-"clock.set" = "O relógio da sanita pode estar errado. Compare uma falha com uma hora que conheça e corrija-o aqui. Isto altera apenas as horas na app.";
+"clock.waiting" = "A sanita e o iPhone têm relógios diferentes. As horas são corrigidas automaticamente quando surge uma nova falha enquanto está ligado. Também pode acertar o relógio manualmente.";
+"clock.set" = "Acertou o relógio manualmente. A app assume quando conseguir calcular a diferença.";
+"clock.failed" = "A app não conseguiu calcular a diferença após a última falha. Acerte o relógio manualmente ou aguarde a próxima falha nova.";
 "clock.none" = "Este modelo não tem relógio, por isso as falhas não têm data.";
 "clock.right" = "O relógio da sanita está certo.";
 "clock.isAhead" = "O relógio da sanita está adiantado {0}. As horas foram corrigidas.";

@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "es";
 "signal.hint" = "Cuanto más largo es el campo de color, más cerca estás del inodoro.";
+"connect.auto" = "Conectar automáticamente";
 "connect.oneThing" = "Si tienes un proxy, apágalo primero. El inodoro solo puede estar conectado a un dispositivo a la vez.";
 "connect.remote" = "El mando a distancia no funciona mientras la app está conectada.";
 "connect.title" = "Buscar el inodoro";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, fallos guardados";
 "clock.ahead" = "El reloj va adelantado {0}";
 "clock.behind" = "El reloj va atrasado {0}";
-"clock.set" = "El reloj del inodoro puede no ir en hora. Compara un fallo con una hora que conozcas y corrige el reloj aquí. Esto solo cambia las horas en la app.";
+"clock.waiting" = "El inodoro y el iPhone tienen relojes distintos. Las horas se corrigen automáticamente cuando se produce un fallo nuevo mientras estás conectado. También puedes ajustar el reloj tú mismo.";
+"clock.set" = "Has ajustado el reloj tú mismo. La app se encargará cuando pueda calcular la diferencia.";
+"clock.failed" = "La app no pudo calcular la diferencia después del último fallo. Ajusta el reloj tú mismo o espera al próximo fallo nuevo.";
 "clock.none" = "Este modelo no tiene reloj, así que los fallos no tienen fecha.";
 "clock.right" = "El reloj del inodoro va en hora.";
 "clock.isAhead" = "El reloj del inodoro va adelantado {0}. Las horas se han corregido.";

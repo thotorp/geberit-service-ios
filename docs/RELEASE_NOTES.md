@@ -1,4 +1,6 @@
-New in 0.3.3: the app still lets go of the toilet when you leave it, so that the remote control works. If you are back within five minutes, it connects again by itself.
+New in 0.3.4: **Connect automatically** is now a switch on the page Find the toilet, and it is off until you turn it on. In 0.3.3 the app always connected by itself when you came back, which was in the way when looking for the best signal.
+
+The toilet's clock can be wrong, and then so are the times in the fault log. The app now works out the difference itself when a new fault comes after a shower while you are connected, and corrects every time. Until then you can set the minutes, now also by typing them.
 
 New in 0.3.2: **Short report**, a switch on the page Service report. It shows each fault only once, with the number of times and when it last occurred, and leaves out the full log.
 

@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "da";
 "signal.hint" = "Jo længere det farvede felt er, jo tættere er du på toilettet.";
+"connect.auto" = "Forbind automatisk";
 "connect.oneThing" = "Hvis du har en proxy, skal du slukke den først. Toilettet kan kun være forbundet til én ting ad gangen.";
 "connect.remote" = "Fjernbetjeningen virker ikke, mens appen er forbundet.";
 "connect.title" = "Find toilettet";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, gemte fejl";
 "clock.ahead" = "Uret går {0} for hurtigt";
 "clock.behind" = "Uret går {0} for langsomt";
-"clock.set" = "Toilettets eget ur kan gå forkert. Sammenlign en fejl med et tidspunkt, du kender, og ret uret her. Det ændrer kun tiderne i appen.";
+"clock.waiting" = "Toilettet og iPhonen har hver sit ur. Tiderne rettes automatisk, når der kommer en ny fejl, mens du er forbundet. Du kan også stille uret selv.";
+"clock.set" = "Du har selv stillet uret. Appen overtager, når den kan beregne forskellen.";
+"clock.failed" = "Appen kunne ikke beregne forskellen efter den seneste fejl. Stil uret selv, eller vent på den næste nye fejl.";
 "clock.none" = "Denne model har intet ur, så fejlene har ingen dato.";
 "clock.right" = "Toilettets ur går rigtigt.";
 "clock.isAhead" = "Toilettets ur går {0} for hurtigt. Tiderne er rettet.";

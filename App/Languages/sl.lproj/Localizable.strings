@@ -1,6 +1,7 @@
 /* {0} and {1} are replaced by a value. Keep them. */
 "language" = "sl";
 "signal.hint" = "Čim daljše je barvno polje, tem bližje ste stranišču.";
+"connect.auto" = "Samodejna povezava";
 "connect.oneThing" = "Če imate proxy, ga najprej izklopite. Stranišče je lahko naenkrat povezano samo z eno napravo.";
 "connect.remote" = "Daljinski upravljalnik ne deluje, dokler je aplikacija povezana.";
 "connect.title" = "Poišči stranišče";
@@ -284,7 +285,9 @@
 "faults.shareTitle" = "{0}, shranjene napake";
 "clock.ahead" = "Ura prehiteva: {0}";
 "clock.behind" = "Ura zaostaja: {0}";
-"clock.set" = "Ura stranišča morda ni točna. Primerjajte napako s časom, ki ga poznate, in ga popravite tukaj. To spremeni samo čase v aplikaciji.";
+"clock.waiting" = "Stranišče in iPhone imata vsak svojo uro. Časi se samodejno popravijo, ko se med povezavo pojavi nova napaka. Uro lahko nastavite tudi sami.";
+"clock.set" = "Uro ste nastavili sami. Aplikacija jo prevzame, ko lahko izračuna razliko.";
+"clock.failed" = "Aplikacija po zadnji napaki ni mogla izračunati razlike. Uro nastavite sami ali počakajte na naslednjo novo napako.";
 "clock.none" = "Ta model nima ure, zato napake nimajo datuma.";
 "clock.right" = "Ura stranišča je točna.";
 "clock.isAhead" = "Ura stranišča prehiteva ({0}). Časi so popravljeni.";

@@ -108,6 +108,9 @@ final class DecoderTests: XCTestCase {
         XCTAssertEqual(try ToiletClock.secondsAhead(answer: answer, now: at(0)), 1500)
         XCTAssertNil(try ToiletClock.secondsAhead(answer: [19, 1, 0, 0, 0], now: at(0)))
         XCTAssertThrowsError(try ToiletClock.secondsAhead(answer: [11, 1, 0, 0, 0], now: at(0)))
+        XCTAssertEqual(try ToiletClock.secondsAhead(listAnswer: [1] + answer + [0, 0, 0, 0, 0], now: at(0)), 1500)
+        XCTAssertThrowsError(try ToiletClock.secondsAhead(listAnswer: [0] + answer, now: at(0)))
+        XCTAssertThrowsError(try ToiletClock.secondsAhead(listAnswer: [], now: at(0)))
     }
 
     func testLogHasFaultsAndDescalingsByDay() throws {
@@ -159,6 +162,7 @@ final class DecoderTests: XCTestCase {
             _ = try? Identification(answer: answer)
             _ = try? FirmwareVersions(answer: answer)
             _ = try? ToiletClock.secondsAhead(answer: answer, now: at(0))
+            _ = try? ToiletClock.secondsAhead(listAnswer: answer, now: at(0))
             for setting in Setting.all { _ = try? setting.value(answer: answer) }
             _ = ToiletModel(advertisement: answer)
             _ = try? DescalingFigures(answer: answer)
