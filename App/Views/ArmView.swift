@@ -2,7 +2,8 @@ import SwiftUI
 import ToiletKit
 
 /// Five steps with a dryer arm, three without. The toilet does not say where the arms are, so
-/// the owner looks and presses on, one step at a time.
+/// the owner looks and presses on. What is done by hand needs no press of its own: the next press
+/// moves the arms, and tells that the work is done.
 struct ArmView: View {
     private struct Step {
         let title: String
@@ -21,6 +22,7 @@ struct ArmView: View {
 
     var body: some View {
         List {
+            Section { Picture(picture) }
             Section {
                 ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
                     HStack(spacing: 12) {
@@ -35,8 +37,9 @@ struct ArmView: View {
                     }
                 }
             } footer: {
-                Text(tr("arm.note"))
+                if !isMoving { Text(tr("arm.note")) }
             }
+            if let now { Section { StatusBox(.wait, now) } }
             if store.unfinished.armIsUnsure {
                 Section {
                     Text(tr("arm.unsure", steps[done].title))
@@ -45,10 +48,14 @@ struct ArmView: View {
                 }
             } else if !isFinished {
                 Section {
-                    MainButton(title: buttonTitle, isBusy: isMoving || store.isSending) { press() }
+                    MainButton(
+                        title: steps[next].title, isBusy: isMoving || store.isSending, isLocked: lock != nil
+                    ) { press() }
+                } footer: {
+                    if let lock { Text(lock) }
                 }
             } else {
-                Section { Label(tr("arm.finished"), systemImage: "checkmark.circle") }
+                Section { StatusBox(.good, tr(store.has(.twoArms) ? "arm.finished" : "arm.finishedOne")) }
             }
             if done > 0, !isMoving, !store.unfinished.armIsUnsure {
                 Section {
@@ -60,7 +67,9 @@ struct ArmView: View {
         }
         .navigationTitle(store.has(.twoArms) ? tr("part.arms") : tr("part.showerArm"))
         .navigationBarTitleDisplayMode(.inline)
-        .navigationBarBackButtonHidden(isMoving)
+        .locksBack(
+            isMoving || store.unfinished.armSteps > 0 || store.unfinished.armIsUnsure, tr("wait.beforeBack")
+        )
         .keepsScreenOn()
         .confirmationDialog(
             tr("arm.ask"),
@@ -92,12 +101,31 @@ struct ArmView: View {
         ]
     }
 
-    private var buttonTitle: String { steps[done].command == nil ? tr("arm.done") : steps[done].title }
+    /// Where the arms are, or are on their way to.
+    private var picture: String {
+        guard store.has(.twoArms) else { return "maintenanceOneOut" }
+        let isIn = isFinished || (done == 0 && !isMoving) || done == 4 && isMoving
+        return isIn ? "maintenanceArmsIn" : done < 2 || (done == 2 && !isMoving) ? "maintenanceShowerOut" : "maintenanceDryerOut"
+    }
+
+    /// What goes on, and what the owner does meanwhile.
+    private var now: String? {
+        if isMoving { return tr("arm.note") }
+        guard !isFinished, !store.unfinished.armIsUnsure, done > 0 else { return nil }
+        let out = tr(!store.has(.twoArms) ? "arm.outOne" : done < 3 ? "arm.outShower" : "arm.outDryer")
+        return steps[done].command == nil ? out + "\n" + steps[done].title : out
+    }
+
+    /// Something else that has to be finished before the cleaning can start.
+    private var lock: String? {
+        done == 0 && !isMoving && !store.unfinished.armIsUnsure ? store.unfinishedReason : nil
+    }
+
+    /// The step the button carries out: past the one that is done by hand.
+    private var next: Int { steps.indices.first { $0 >= done && steps[$0].command != nil } ?? done }
 
     private func press() {
-        if steps[done].command == nil {
-            store.armStepsDone(done + 1, of: steps.count)
-        } else if done == 0 {
+        if done == 0 {
             isAsking = true
         } else {
             Task { await move() }
@@ -105,7 +133,7 @@ struct ArmView: View {
     }
 
     private func move() async {
-        let index = done
+        let index = next
         let total = steps.count
         let step = steps[index]
         guard let command = step.command else { return }
@@ -122,6 +150,7 @@ struct ArmView: View {
         case .stopped(let reason):
             message = reason
         case .unsure:
+            store.armStepsDone(index, of: total)
             store.armBecameUnsure()
         }
     }

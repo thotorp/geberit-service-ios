@@ -46,7 +46,8 @@ struct ServiceReport {
 
     private var device: [String] {
         let identification = store.identification.value
-        var all = line(tr("backup.model"), Texts.model(store.model))
+        let model = Texts.model(store.model)
+        var all = line(tr("backup.model"), store.isDemo ? "\(model), \(tr("tour.title"))" : model)
         all += line(tr("home.article"), identification?.articleNumber)
         if hasSerialNumber { all += line(tr("home.serial"), identification?.serialNumber) }
         all += line(tr("home.produced"), identification?.productionDate)

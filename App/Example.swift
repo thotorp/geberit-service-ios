@@ -9,7 +9,8 @@ enum Example {
     #else
     static let page: String? = nil
     #endif
-    static var isShown: Bool { page != nil }
+    /// "demo" is the app's own demo, in the real pages.
+    static var isShown: Bool { page != nil && page != "demo" }
 }
 
 #if targetEnvironment(simulator)
@@ -18,9 +19,11 @@ struct ExampleView: View {
         switch Example.page {
         case "connect": ConnectView()
         case "maintenance": MaintenanceView()
+        case "demomode", "demomode-on": List { DemoSection() }
         case "descaling": DescalingView()
         case "arm": ArmView()
         case "lid": LidView()
+        case "calibrate": CalibrationView()
         case "armpos": ArmPositionView()
         case "remote": RemoteView()
         case "report", "report-long", "report-short": ReportView()

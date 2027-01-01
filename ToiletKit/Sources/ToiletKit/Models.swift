@@ -87,6 +87,17 @@ public enum ToiletModel: String, CaseIterable, Sendable {
         }
     }
 
+    /// The values that can be changed during a visit, in the order to read them. Each takes a question of
+    /// its own, so the ones behind a button come first: a button cannot be used before its value is known.
+    public func visitItems(mainRelease: Int?) -> [ProfileSetting] {
+        let all: [ProfileSetting] = settings(mainRelease: mainRelease).compactMap { setting in
+            guard case .profile(let item) = setting, ![.dryer, .systemFlush, .waterHeating].contains(item) else { return nil }
+            return item
+        }
+        let buttons: [ProfileSetting] = [.oscillation, .odourExtraction, .seatHeating, .seatTemperature]
+        return buttons.filter { all.contains($0) } + all.filter { !buttons.contains($0) }
+    }
+
     /// The settings to show, apart from what the toilet itself turns down.
     public func settings(mainRelease: Int?) -> [Setting] {
         let has = features(mainRelease: mainRelease)

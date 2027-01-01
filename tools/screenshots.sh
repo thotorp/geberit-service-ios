@@ -27,7 +27,7 @@ shot() { # language, locale, page, light or dark
 }
 
 shot en en_US home light   # the first start is slow
-for page in connect home remote maintenance descaling arm lid armpos filter backup statistics faults symptoms log log-set log-failed log-found settings report guides; do
+for page in connect demo home remote maintenance descaling arm lid calibrate armpos filter backup statistics faults symptoms log log-set log-failed log-found settings report guides; do
   shot en en_US $page light
 done
 for page in home remote faults settings; do shot en en_US $page dark; done

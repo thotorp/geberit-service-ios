@@ -14,6 +14,7 @@ struct GuidesView: View {
 
     var body: some View {
         List {
+            Section { Picture("maintenanceGuides") }
             Section {
                 ForEach(pages) { item in
                     Button { page = item } label: {
@@ -40,9 +41,21 @@ struct GuidesView: View {
         .sheet(item: $page) { SafariView(url: $0.url).ignoresSafeArea() }
     }
 
-    /// Outside Norway Geberit's own page for choosing a country.
+    /// In Norwegian straight to the parts of this model. Outside Norway Geberit's own page for
+    /// choosing a country.
     private var catalogue: String {
-        tr("language") == "nb" ? "https://catalog.geberit.no/" : "https://catalog.geberit.com/"
+        guard tr("language") == "nb" else { return "https://catalog.geberit.com/" }
+        return "https://catalog.geberit.no/no-NO/" + partsPage
+    }
+
+    private var partsPage: String {
+        switch store.model {
+        case .meraComfort, .meraClassic: return "spare-part/SPT_461002"
+        case .meraFloorStanding: return "spare-part/SPT_1274983"
+        case .sela: return "spare-part/SPT_917267"
+        // A Tuma has one list for the seat and one for the whole toilet: all shower toilets, to choose from.
+        case .tumaComfort, .tumaClassic, .cama, .alba, .unknown: return "systems/CH1_3290989"
+        }
     }
 
     private var pages: [Page] {

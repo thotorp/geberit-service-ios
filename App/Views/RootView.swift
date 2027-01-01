@@ -13,7 +13,10 @@ struct RootView: View {
         if Example.isShown {
             NavigationStack { ExampleView() }
         } else if store.isConnected {
-            NavigationStack { HomeView() }
+            VStack(spacing: 0) {
+                NavigationStack { HomeView() }
+                if store.isDemo { DemoBar() }
+            }
         } else {
             NavigationStack { ConnectView() }
         }

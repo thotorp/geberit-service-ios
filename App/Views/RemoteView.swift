@@ -62,10 +62,12 @@ struct RemoteView: View {
         .onDisappear { store.isRemoteShown = false }
         .task(id: store.isSeated) {
             guard !Example.isShown else { return }
-            await store.readStatus()
+            // Somebody who has just sat down was seen in the status already.
+            if !store.isSeated { await store.readStatus() }
             guard store.isSeated else { return }
             var isComplete = await store.readSession(onlyMissing: false)
             while !isComplete, !Task.isCancelled, store.isSeated {
+                // Room for a late answer: it does not say which value it is.
                 try? await Task.sleep(for: .seconds(3))
                 isComplete = await store.readSession(onlyMissing: true)
             }

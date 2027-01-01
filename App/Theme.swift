@@ -10,6 +10,40 @@ enum Theme {
     /// Under white text, so as dark in both looks.
     static let button = Color(red: 0.05, green: 0.44, blue: 0.50)
     static let fault = Color(uiColor: .systemRed)
+    /// Behind dark text: something is going on.
+    static let wait = Color(red: 1, green: 0.84, blue: 0.29)
+    static let onWait = Color(red: 0.11, green: 0.15, blue: 0.20)
+    /// Under white text: it is done, or the toilet is ready.
+    static let good = Color(red: 0.04, green: 0.49, blue: 0.20)
+}
+
+/// A row that says how it goes: yellow while something is going on, with what to do meanwhile, and
+/// green when it is done. What a press has only started is never green.
+struct StatusBox: View {
+    enum Kind { case wait, good }
+
+    let kind: Kind
+    let text: String
+
+    init(_ kind: Kind, _ text: String) {
+        self.kind = kind
+        self.text = text
+    }
+
+    var body: some View {
+        Label {
+            Text(text).fontWeight(.semibold).fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            Image(systemName: kind == .good ? "checkmark.circle.fill" : "exclamationmark.circle.fill")
+                .foregroundStyle(ink)
+        }
+        .foregroundStyle(ink)
+        .padding(.vertical, 4)
+        .listRowBackground(kind == .good ? Theme.good : Theme.wait)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var ink: Color { kind == .good ? .white : Theme.onWait }
 }
 
 /// A line with a name and a value, or what went wrong. Nothing at all when the toilet lacks it.
@@ -51,20 +85,26 @@ struct ReadingText<Value>: View {
 struct MainButton: View {
     let title: String
     var isBusy = false
+    /// Something else has to be done first. The page says what.
+    var isLocked = false
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             HStack {
-                if isBusy { ProgressView().tint(.white) }
-                Text(title).fontWeight(.semibold)
+                if isBusy {
+                    ProgressView().tint(.white)
+                } else if isLocked {
+                    Image(systemName: "lock.fill").accessibilityHidden(true)
+                }
+                Text(title).fontWeight(.semibold).multilineTextAlignment(.center)
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 6)
         }
         .buttonStyle(.borderedProminent)
         .tint(Theme.button)
-        .disabled(isBusy)
+        .disabled(isBusy || isLocked)
         .listRowInsets(EdgeInsets())
         .listRowBackground(Color.clear)
     }
@@ -136,9 +176,34 @@ extension View {
         ) { Button(tr("common.ok"), role: .cancel) {} }
     }
 
+    /// A padlock in place of the way back while something has to be finished first. A tap says what.
+    func locksBack(_ isLocked: Bool, _ reason: String) -> some View {
+        modifier(LocksBack(isLocked: isLocked, reason: reason))
+    }
+
     /// The phone must not lock itself in the middle of work at the toilet: then the link is let go.
     func keepsScreenOn() -> some View {
         onAppear { UIApplication.shared.isIdleTimerDisabled = true }
             .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+    }
+}
+
+private struct LocksBack: ViewModifier {
+    let isLocked: Bool
+    let reason: String
+    @State private var message: String?
+
+    func body(content: Content) -> some View {
+        content
+            .navigationBarBackButtonHidden(isLocked)
+            .toolbar {
+                if isLocked {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button { message = reason } label: { Image(systemName: "lock.fill") }
+                            .accessibilityLabel(reason)
+                    }
+                }
+            }
+            .message($message)
     }
 }

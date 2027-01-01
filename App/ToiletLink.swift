@@ -72,6 +72,9 @@ final class ToiletLink: NSObject {
     private var current: Job?
     private var answerTimer: DispatchWorkItem?
     private var isQuiet = false
+    /// Answers in place of a toilet. Then nothing goes over Bluetooth.
+    private var demo: DemoToilet?
+    private static let demoDelay: TimeInterval = 0.06
 
     private(set) var state: LinkState = .idle {
         didSet { if state != oldValue { onState?(state) } }
@@ -82,7 +85,7 @@ final class ToiletLink: NSObject {
     // MARK: Search and connect
 
     func search() {
-        guard peripheral == nil else { return }
+        guard peripheral == nil, demo == nil else { return }
         wantsSearch = true
         found = []
         peripherals = [:]
@@ -109,6 +112,16 @@ final class ToiletLink: NSObject {
         central.connect(target)
     }
 
+    /// Connects to a toilet that does not exist.
+    func startDemo() {
+        guard peripheral == nil, demo == nil else { return }
+        endSearch()
+        demo = DemoToilet()
+        state = .ready
+    }
+
+    func sitInDemo(_ isSeated: Bool) { demo?.isSeated = isSeated }
+
     func disconnect() {
         endSearch()
         drop(.idle)
@@ -127,6 +140,8 @@ final class ToiletLink: NSObject {
     }
 
     private func startSearchIfPossible(_ central: CBCentralManager) {
+        // Bluetooth can be off or not allowed then.
+        guard demo == nil else { return }
         switch central.state {
         case .poweredOn:
             guard wantsSearch, peripheral == nil else { return }
@@ -156,6 +171,7 @@ final class ToiletLink: NSObject {
         answerTimer = nil
         let old = peripheral
         peripheral = nil
+        demo = nil
         writers = []
         subscribed = []
         isQuiet = false
@@ -179,6 +195,12 @@ final class ToiletLink: NSObject {
             DispatchQueue.main.async {
                 guard self.state == .ready else {
                     continuation.resume(throwing: ToiletError.notConnected)
+                    return
+                }
+                if let demo = self.demo {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + Self.demoDelay) {
+                        continuation.resume(with: Result { try demo.answer(request) })
+                    }
                     return
                 }
                 let job = Job(request: request, continuation: continuation)

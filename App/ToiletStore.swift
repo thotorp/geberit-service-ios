@@ -84,6 +84,9 @@ final class ToiletStore: ObservableObject {
     @Published private(set) var linkState: LinkState = .idle
     @Published private(set) var found: [FoundToilet] = []
     @Published private(set) var connectMessage: String?
+    /// The app shows a toilet that does not exist. What is done with it is not kept.
+    @Published private(set) var isDemo = false
+    @Published private(set) var isDemoSeated = false
 
     @Published private(set) var status: Reading<ToiletStatus> = .notRead
     @Published private(set) var positions: Reading<StoredPositions> = .notRead
@@ -115,6 +118,8 @@ final class ToiletStore: ObservableObject {
     @Published private var expectedUse: (function: RemoteFunction?, until: Date)?
     /// While its page is open, the status is read more often.
     var isRemoteShown = false
+    /// How many readings of all the values of the visit are under way.
+    private var visitReadings = 0
     private var stops = 0
     private var stopsUnderWay = 0
     /// The seat temperature to go back to when the heating is switched on again.
@@ -136,6 +141,25 @@ final class ToiletStore: ObservableObject {
     @Published private(set) var unfinished = UnfinishedWork() {
         didSet { if unfinished != oldValue { keepUnfinishedWork() } }
     }
+    /// The last calibration of the lid, kept on the phone for each toilet.
+    @Published private(set) var lidCalibration: LidCalibration? {
+        didSet { if lidCalibration != oldValue { keepLidCalibration() } }
+    }
+    /// The lid was told to calibrate itself, and the owner has not said that it has stopped.
+    @Published private(set) var isCalibratingLid = false
+    /// The adjustment of the lid has begun: it closes and opens again. Until the owner has said that it
+    /// stands still it may not be moved.
+    @Published private(set) var isLidLifting = false
+    /// The lid has had plenty of time after the start of an adjustment: the page may be left without
+    /// saying that it stands still.
+    @Published private(set) var hasLidHadItsTime = false
+    private var lidTimer: Task<Void, Never>?
+    private static let liftTime: TimeInterval = 2 * 60
+    /// A descaling that was followed from here is complete: the toilet has counted it.
+    @Published private(set) var isDescaled = false
+    /// The toilet's count before the descaling that is running.
+    private var descalingsBefore: Int?
+    private var isDescalingCancelled = false
 
     /// Minutes the toilet's clock is ahead, as the owner has set it.
     @Published var minutesAhead: Int = UserDefaults.standard.integer(forKey: "minutesAhead") {
@@ -183,7 +207,7 @@ final class ToiletStore: ObservableObject {
             }
         }
         #if targetEnvironment(simulator)
-        if let page = Example.page { showExample(page: page) }
+        if Example.page == "demo" { startDemo() } else if let page = Example.page { showExample(page: page) }
         #endif
     }
 
@@ -214,6 +238,24 @@ final class ToiletStore: ObservableObject {
         link.connect(toilet.id)
     }
 
+    /// Shows the app with a toilet that does not exist.
+    func startDemo() {
+        guard !isConnected, linkState != .connecting else { return }
+        connectMessage = nil
+        isJustOpened = false
+        isDemoSeated = false
+        isDemo = true
+        note("Demo: no real toilet")
+        backups = BackupFiles.use(demo: true)
+        link.startDemo()
+    }
+
+    func sitInDemo(_ isSeated: Bool) {
+        isDemoSeated = isSeated
+        link.sitInDemo(isSeated)
+        Task { await readStatus() }
+    }
+
     /// To the toilet that was used last, if the owner has chosen that.
     private func connectByItself() {
         guard isJustOpened, linkState == .searching, !isLeaving else { return }
@@ -228,6 +270,8 @@ final class ToiletStore: ObservableObject {
 
     /// The app was put away. The next time it is shown counts as opened.
     func putAway() {
+        // No remote control waits for the demo to end.
+        guard !isDemo else { return }
         isJustOpened = true
         letGo()
     }
@@ -272,6 +316,10 @@ final class ToiletStore: ObservableObject {
         note("Connection: \(state)")
         pollTask?.cancel()
         pollTask = nil
+        if isDemo, state != .ready {
+            isDemo = false
+            backups = BackupFiles.use(demo: false)
+        }
         if case .failed(let text) = state {
             connectMessage = text
             // Look again, so that the list is never dead. While leaving, that is done at the end.
@@ -316,6 +364,15 @@ final class ToiletStore: ObservableObject {
         lastDescalingNumber = 0
         canMovePart = false
         unfinished = UnfinishedWork()
+        // What is kept on the phone stays there: it is found by the serial number.
+        lidCalibration = nil
+        lidTimer?.cancel()
+        isCalibratingLid = false
+        isLidLifting = false
+        hasLidHadItsTime = false
+        isDescaled = false
+        descalingsBefore = nil
+        isDescalingCancelled = false
     }
 
     private func readEverythingThenFollow() async {
@@ -337,7 +394,9 @@ final class ToiletStore: ObservableObject {
         while !Task.isCancelled {
             // Closer while the toilet descales or the remote control is shown.
             let isClose = lastDescalingNumber != 0 || isRemoteShown
-            try? await Task.sleep(for: .seconds(isClose ? 1 : 3))
+            // Closest while the remote control waits for somebody to sit down.
+            let pause: Double = isRemoteShown && !isSeated ? 0.5 : isClose ? 1 : 3
+            try? await Task.sleep(for: .seconds(pause))
             guard !Task.isCancelled else { return }
             await readStatus()
             await lookForNewFaults()
@@ -351,6 +410,7 @@ final class ToiletStore: ObservableObject {
         restoreUnfinishedWork()
         restoreSeenFaults()
         restoreFoundClock()
+        restoreLidCalibration()
         firmware = await reading(ReadRequest.firmware) { try FirmwareVersions(answer: $0) }
         commissioningDate = await reading(ReadRequest.commissioningDate) { answer in
             String(decoding: answer.filter { $0 != 0 }, as: UTF8.self)
@@ -358,7 +418,7 @@ final class ToiletStore: ObservableObject {
     }
 
     func readStatus() async {
-        status = await reading(ReadRequest.status) { try ToiletStatus(answer: $0) }
+        status = await reading(ReadRequest.status, comesFirst: true) { try ToiletStatus(answer: $0) }
         guard let status = status.value else {
             clockFinder.lost()
             return
@@ -378,9 +438,18 @@ final class ToiletStore: ObservableObject {
         let now = status.descalingNumber
         let before = lastDescalingNumber
         lastDescalingNumber = now
+        if now != 0, isDescaled { isDescaled = false }
+        if descalingStep == .descaling, descalingsBefore == nil {
+            descalingsBefore = descaling.value?.numberOfDescalings
+        }
         // A descaling has just ended: the days have changed.
         if before != 0, now == 0 {
+            // One that was cancelled ends in the same way.
+            let count = isDescalingCancelled ? nil : descalingsBefore
+            descalingsBefore = nil
+            isDescalingCancelled = false
             await readMaintenance()
+            if let count, let new = descaling.value?.numberOfDescalings, new > count { isDescaled = true }
             if case .value = descalings { await readDescalings() }
         }
     }
@@ -406,6 +475,7 @@ final class ToiletStore: ObservableObject {
 
     func readPositions() async {
         positions = model.isMera ? await reading(ReadRequest.positions) { try StoredPositions(answer: $0) } : .absent
+        if let position = positions.value?.lid { lidCalibration?.read(position) }
     }
 
     /// After a position was saved: the toilet needs a moment to store it.
@@ -458,7 +528,7 @@ final class ToiletStore: ObservableObject {
     /// When a shower or the dryer begins, and a while after it. What is shown stays there meanwhile.
     private func lookForNewFaults() async {
         let hasEnded = faultsDue.map { $0 < Date() } == true && status.value?.isBusy == false
-        guard isRunNew || hasEnded else { return }
+        guard isRunNew || hasEnded, visitReadings == 0 else { return }
         // Being read just now: the next round.
         guard case .value = errors else { return }
         isRunNew = false
@@ -482,7 +552,7 @@ final class ToiletStore: ObservableObject {
         return faults
     }
 
-    private var foundClockKey: String? { identification.value.map { "foundClock.\($0.serialNumber)" } }
+    private var foundClockKey: String? { isDemo ? nil : identification.value.map { "foundClock.\($0.serialNumber)" } }
 
     private func restoreFoundClock() {
         guard let foundClockKey, let data = UserDefaults.standard.data(forKey: foundClockKey) else { return }
@@ -555,7 +625,7 @@ final class ToiletStore: ObservableObject {
         return Set((errors.value ?? []).filter { !seenFaults.contains($0) }.map(\.code))
     }
 
-    private var seenFaultsKey: String? { identification.value.map { "seenFaults.\($0.serialNumber)" } }
+    private var seenFaultsKey: String? { isDemo ? nil : identification.value.map { "seenFaults.\($0.serialNumber)" } }
 
     private func restoreSeenFaults() {
         guard let seenFaultsKey, let data = UserDefaults.standard.data(forKey: seenFaultsKey) else { return }
@@ -624,8 +694,8 @@ final class ToiletStore: ObservableObject {
         settings[item] = await readSetting(item)
     }
 
-    private func readSetting(_ item: StoredSetting) async -> Reading<Int> {
-        await reading(ReadRequest.setting(item.setting, of: item.profile)) { try item.setting.value(answer: $0) }
+    private func readSetting(_ item: StoredSetting, comesFirst: Bool = false) async -> Reading<Int> {
+        await reading(ReadRequest.setting(item.setting, of: item.profile), comesFirst: comesFirst) { try item.setting.value(answer: $0) }
     }
 
     /// Stores a value and reads it back: the screen shows what the toilet has, not what was asked.
@@ -726,15 +796,14 @@ final class ToiletStore: ObservableObject {
     }
 
     /// The values that can be changed during a visit, on this model.
-    var sessionItems: [ProfileSetting] {
-        settingsToShow.compactMap { setting in
-            guard case .profile(let item) = setting, ![.dryer, .systemFlush, .waterHeating].contains(item) else { return nil }
-            return item
-        }
-    }
+    var sessionItems: [ProfileSetting] { model.visitItems(mainRelease: mainRelease) }
 
     /// Whether all of them have been read, or do not exist.
     func readSession(onlyMissing: Bool) async -> Bool {
+        visitReadings += 1
+        defer { visitReadings -= 1 }
+        let start = Date()
+        defer { note("Values of the visit: \(Int(Date().timeIntervalSince(start) * 1000)) ms") }
         for item in sessionItems {
             guard !Task.isCancelled, isSeated else { return false }
             if onlyMissing, session[item]?.value != nil { continue }
@@ -747,7 +816,7 @@ final class ToiletStore: ObservableObject {
     /// Whether the toilet answered.
     @discardableResult
     func readSession(_ item: ProfileSetting) async -> Bool {
-        let value = await reading(ReadRequest.session(item)) { try Setting.profile(item).value(answer: $0) }
+        let value = await reading(ReadRequest.session(item), comesFirst: true) { try Setting.profile(item).value(answer: $0) }
         // The user has left the seat in the meantime: the value no longer applies.
         guard isSeated, savingSession != item else { return false }
         if case .failed = value {
@@ -774,7 +843,7 @@ final class ToiletStore: ObservableObject {
             note("\(request.name): \(error)")
             message = tr("save.maybeFailed", Self.text(for: error))
         }
-        let now = await reading(ReadRequest.session(item)) { try Setting.profile(item).value(answer: $0) }
+        let now = await reading(ReadRequest.session(item), comesFirst: true) { try Setting.profile(item).value(answer: $0) }
         guard isSeated else { return message }
         if let stored = now.value {
             session[item] = now
@@ -793,7 +862,7 @@ final class ToiletStore: ObservableObject {
     func setSeatHeating(_ isOn: Bool) async -> String? {
         guard isOn, seatHeatingItem == .seatTemperature else { return await setSession(seatHeatingItem, to: isOn ? 1 : 0) }
         if seatLevel == nil {
-            let stored = await readSetting(StoredSetting(.profile(.seatTemperature))).value ?? 0
+            let stored = await readSetting(StoredSetting(.profile(.seatTemperature)), comesFirst: true).value ?? 0
             seatLevel = stored > 0 ? stored : 3
         }
         return await setSession(.seatTemperature, to: seatLevel ?? 3)
@@ -982,6 +1051,8 @@ final class ToiletStore: ObservableObject {
            !(unfinished.openPart == part && canMovePart) {
             return .stopped(Self.saveFirst(part))
         }
+        if isLidLifting, command == .raiseLid || command == .lowerLid { return .stopped(tr("lid.stillFirst")) }
+        if isCalibratingLid, command.needsNoDescaling { return .stopped(tr("lid.stopFirst")) }
         if let part = unfinished.openPart, command.needsNoDescaling {
             return .stopped(Self.saveFirst(part))
         }
@@ -989,7 +1060,8 @@ final class ToiletStore: ObservableObject {
             return .stopped(tr("wait.finishArms"))
         }
         // The steps are counted from the stored position, which changes only when it is saved.
-        if command.adjustment?.step == .start { await readPositions() }
+        // The calibration can change that position.
+        if command.adjustment?.step == .start || command == .calibrateLid { await readPositions() }
         // The owner pressed stop in the meantime: nothing may start after that.
         if command.needsSeatedUser, stops != before { return .accepted }
         do {
@@ -1000,6 +1072,9 @@ final class ToiletStore: ObservableObject {
         } catch {
             note("Command \(command): \(error)")
             let result = Self.result(of: error)
+            if command == .cancelDescaling, result == .unsure { isDescalingCancelled = true }
+            // The answer got lost: the lid may be moving all the same.
+            if command == .calibrateLid, result == .unsure { lidIsCalibrating() }
             if let (part, step) = command.adjustment { notCarriedOut(step, of: part, error, isUnsure: result == .unsure) }
             return result
         }
@@ -1016,6 +1091,7 @@ final class ToiletStore: ObservableObject {
 
     private func notCarriedOut(_ step: AdjustablePart.Step, of part: AdjustablePart, _ error: Error, isUnsure: Bool) {
         if step == .save {
+            isLidLifting = false
             // Refused twice, or one left over from before: the toilet has left the adjustment by itself.
             if case .refused = error as? ToiletError, !canMovePart { unfinished.adjustment = nil }
             // It may have been saved: now it can only be saved again.
@@ -1025,17 +1101,21 @@ final class ToiletStore: ObservableObject {
             if step == .start {
                 unfinished.adjustment = .init(part: part)
                 canMovePart = false
+                if part == .lid { lidIsLifting() }
             }
             unfinished.adjustment?.calculated = nil
         }
     }
 
     private func carriedOut(_ command: Command) {
+        if command == .calibrateLid { lidIsCalibrating() }
+        if command == .cancelDescaling { isDescalingCancelled = true }
         guard let (part, step) = command.adjustment else { return }
         switch step {
         case .start:
             unfinished.adjustment = .init(part: part, calculated: positions.value?[part])
             canMovePart = true
+            if part == .lid { lidIsLifting() }
         case .increase, .decrease:
             unfinished.adjustment?.openedAt = Date()
             let now = unfinished.adjustment?.calculated.map { $0 + (step == .increase ? 1 : -1) }
@@ -1043,7 +1123,59 @@ final class ToiletStore: ObservableObject {
         case .save:
             unfinished.adjustment = nil
             canMovePart = false
+            isLidLifting = false
+            if part == .lid { lidCalibration?.positionWasChosen() }
         }
+    }
+
+    // MARK: What the owner sees at the toilet, which does not tell it itself
+
+    private func lidIsLifting() {
+        isLidLifting = true
+        hasLidHadItsTime = false
+        lidTimer?.cancel()
+        lidTimer = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(Self.liftTime))
+            if !Task.isCancelled { self?.hasLidHadItsTime = true }
+        }
+    }
+
+    private func lidIsCalibrating() {
+        lidCalibration = LidCalibration(before: positions.value?.lid)
+        waitForCalibration()
+    }
+
+    /// Until the owner says that the lid has stopped, or it has had its time. Also after a new connection.
+    private func waitForCalibration() {
+        lidTimer?.cancel()
+        guard let left = lidCalibration?.timeLeft() else { return }
+        isCalibratingLid = true
+        lidTimer = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(left))
+            guard !Task.isCancelled, let self else { return }
+            self.isCalibratingLid = false
+            await self.readSavedPositions()
+        }
+    }
+
+    /// After the start of an adjustment.
+    func lidIsStill() { isLidLifting = false }
+
+    /// After a calibration. Only then is the position after it read.
+    func lidHasStopped() async {
+        lidTimer?.cancel()
+        lidCalibration?.confirm()
+        isCalibratingLid = false
+        await readSavedPositions()
+    }
+
+    /// What has to be finished before something else can be started. nil when nothing is under way.
+    var unfinishedReason: String? {
+        if isCalibratingLid { return tr("lid.stopFirst") }
+        if let part = unfinished.openPart { return Self.saveFirst(part) }
+        if unfinished.armSteps > 0 || unfinished.armIsUnsure { return tr("wait.finishArms") }
+        // The last one that could be read: a single missing answer does not open the locks.
+        return lastDescalingNumber != 0 ? tr("descaling.finishFirst") : nil
     }
 
     /// Reads the toilet just before something is started. nil when it can go ahead.
@@ -1070,7 +1202,7 @@ final class ToiletStore: ObservableObject {
 
     // MARK: Unfinished work
 
-    private var unfinishedKey: String? { identification.value.map { "unfinished.\($0.serialNumber)" } }
+    private var unfinishedKey: String? { isDemo ? nil : identification.value.map { "unfinished.\($0.serialNumber)" } }
 
     private func keepUnfinishedWork() {
         guard let unfinishedKey else { return }
@@ -1081,6 +1213,21 @@ final class ToiletStore: ObservableObject {
         guard let unfinishedKey, let data = UserDefaults.standard.data(forKey: unfinishedKey),
               let kept = try? JSONDecoder().decode(UnfinishedWork.self, from: data) else { return }
         unfinished = kept
+    }
+
+    private var lidCalibrationKey: String? {
+        isDemo ? nil : identification.value.map { "lidCalibration.\($0.serialNumber)" }
+    }
+
+    private func keepLidCalibration() {
+        guard let lidCalibrationKey, let lidCalibration else { return }
+        UserDefaults.standard.set(try? JSONEncoder().encode(lidCalibration), forKey: lidCalibrationKey)
+    }
+
+    private func restoreLidCalibration() {
+        guard let lidCalibrationKey, let data = UserDefaults.standard.data(forKey: lidCalibrationKey) else { return }
+        lidCalibration = try? JSONDecoder().decode(LidCalibration.self, from: data)
+        waitForCalibration()
     }
 
     // MARK: Service report
@@ -1126,10 +1273,15 @@ final class ToiletStore: ObservableObject {
         return .value(events)
     }
 
+    /// What does not come first waits while the values of the visit are read: somebody has just sat down.
     private func reading<Value>(
         _ request: ReadRequest,
+        comesFirst: Bool = false,
         _ decode: ([UInt8]) throws -> Value
     ) async -> Reading<Value> {
+        while !comesFirst, visitReadings > 0, savingSession == nil, !Task.isCancelled {
+            try? await Task.sleep(for: .milliseconds(50))
+        }
         do {
             let answer = try await link.perform(request)
             note("\(request.name): \(request.isPrivate ? "\(answer.count) bytes, hidden" : answer.hex)")
@@ -1204,7 +1356,18 @@ extension ToiletStore {
         }
         for setting in settingsToShow { settings[StoredSetting(setting)] = .value((setting.maximum + 1) / 2) }
         settings[StoredSetting(.common(.demoMode))] = .value(0)
+        if page == "demomode-on" {
+            // Switched on while the page is shown, so that the picture has to change.
+            Task {
+                try? await Task.sleep(for: .seconds(1))
+                settings[StoredSetting(.common(.demoMode))] = .value(1)
+            }
+        }
         for item in sessionItems { session[item] = .value((Setting.profile(item).maximum + 1) / 2) }
+        if page == "calibrate" {
+            lidCalibration = LidCalibration(before: 9)
+            isCalibratingLid = true
+        }
         if page == "lid" || page == "armpos" {
             unfinished.adjustment = .init(part: page == "lid" ? .lid : .showerArm, calculated: 11)
             canMovePart = true

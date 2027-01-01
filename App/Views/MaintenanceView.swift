@@ -6,20 +6,34 @@ struct MaintenanceView: View {
 
     var body: some View {
         List {
+            if let reason = store.unfinishedReason { Section { StatusBox(.wait, reason) } }
             Section {
                 NavigationLink { DescalingView() } label: {
-                    ReadingRow(tr("descaling.title"), store.descaling) { Texts.days($0.daysUntilDescaling) }
+                    PictureRow("maintenanceDescaling", tr("descaling.title")) {
+                        ReadingText(reading: store.descaling) { Texts.days($0.daysUntilDescaling) }
+                    }
                 }
                 if store.has(.filter) {
                     NavigationLink { FilterView() } label: {
-                        ReadingRow(tr("filter.title"), store.filter) { Texts.filterDays($0) }
+                        PictureRow("maintenanceFilter", tr("filter.title")) {
+                            ReadingText(reading: store.filter) { Texts.filterDays($0) }
+                        }
                     }
                 }
                 if store.has(.armCleaning) {
-                    NavigationLink(armTitle) { ArmView() }
+                    NavigationLink { ArmView() } label: {
+                        PictureRow(store.has(.twoArms) ? "maintenanceShowerOut" : "maintenanceOneOut", armTitle)
+                    }
                 }
-                if store.has(.lid) { NavigationLink(tr("lid.title")) { LidView() } }
-                if store.has(.armPositions) { NavigationLink(tr("armpos.title")) { ArmPositionView() } }
+                if store.has(.lid) {
+                    NavigationLink { LidView() } label: { PictureRow("maintenanceLid", tr("positions.lid")) }
+                    NavigationLink { CalibrationView() } label: {
+                        PictureRow("maintenanceCalibrate", tr("lid.calibration"))
+                    }
+                }
+                if store.has(.armPositions) {
+                    NavigationLink { ArmPositionView() } label: { PictureRow("maintenanceArmsIn", tr("armpos.title")) }
+                }
             } footer: {
                 Text(tr("maintenance.note"))
             }
@@ -57,7 +71,7 @@ struct MaintenanceView: View {
     }
 }
 
-private struct DemoSection: View {
+struct DemoSection: View {
     @EnvironmentObject private var store: ToiletStore
     @State private var isAsking = false
     private let setting = Setting.common(.demoMode)
@@ -66,26 +80,27 @@ private struct DemoSection: View {
         Section {
             switch store.setting(setting) {
             case .value(let value):
-                Toggle(tr("demo.title"), isOn: Binding(
+                Toggle(isOn: Binding(
                     get: { value != 0 },
                     set: { isOn in
                         if isOn { isAsking = true } else { Task { await store.save(setting, 0) } }
                     }
-                ))
+                )) { PictureRow(value != 0 ? "maintenanceDemo" : "maintenanceDemoOff", tr("demo.title")) }
                 .disabled(store.savingSetting != nil)
+                .confirmationDialog(tr("demo.ask"), isPresented: $isAsking, titleVisibility: .visible) {
+                    Button(tr("common.turnOn")) { Task { await store.save(setting, 1) } }
+                    Button(tr("common.cancel"), role: .cancel) {}
+                }
+                if value != 0 { StatusBox(.wait, tr("demo.note")) }
             case .absent:
                 EmptyView()
             default:
                 ReadingRow(tr("demo.title"), store.setting(setting)) { "\($0)" }
             }
         } footer: {
-            Text(tr("demo.note"))
+            if store.setting(setting).value != 1 { Text(tr("demo.note")) }
         }
         .task { await store.readSettings([setting]) }
-        .confirmationDialog(tr("demo.ask"), isPresented: $isAsking, titleVisibility: .visible) {
-            Button(tr("common.turnOn")) { Task { await store.save(setting, 1) } }
-            Button(tr("common.cancel"), role: .cancel) {}
-        }
     }
 }
 
@@ -121,10 +136,22 @@ private struct RegistrationSection: View {
 struct FilterView: View {
     @EnvironmentObject private var store: ToiletStore
     @State private var isAsking = false
+    @State private var isCounted = false
     @State private var message: String?
 
     var body: some View {
         List {
+            // Where it sits on a Mera, and how to change it there.
+            if store.model.isMera {
+                Section { Picture("maintenanceFilter") }
+                Section {
+                    step(1, tr("filter.find"))
+                    step(2, tr("filter.pull"))
+                    step(3, tr("filter.insert"))
+                } header: {
+                    Text(tr("filter.how")).textCase(nil)
+                }
+            }
             Section {
                 ReadingRow(tr("filter.days"), store.filter) { Texts.filterDays($0) }
                 if let filter = store.filter.value {
@@ -132,10 +159,13 @@ struct FilterView: View {
                     LabeledContent(tr("filter.count"), value: filter.numberOfChanges?.formatted() ?? tr("common.unknown"))
                 }
             }
+            if isCounted { Section { StatusBox(.good, tr("filter.counted")) } }
             Section {
-                MainButton(title: tr("filter.done"), isBusy: store.isSending) { isAsking = true }
+                MainButton(
+                    title: tr("filter.done"), isBusy: store.isSending, isLocked: store.unfinishedReason != nil
+                ) { isAsking = true }
             } footer: {
-                Text(tr("filter.note"))
+                Text(store.unfinishedReason ?? tr("filter.note"))
             }
         }
         .navigationTitle(tr("filter.title"))
@@ -147,9 +177,24 @@ struct FilterView: View {
         .message($message)
     }
 
+    private func step(_ number: Int, _ text: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Text("\(number)").bold().foregroundStyle(Theme.accent)
+            Text(text)
+        }
+    }
+
     private func reset() async {
+        isCounted = false
+        let before = store.filter.value
         switch await store.send(.filterReplaced) {
-        case .accepted: await store.readMaintenance()
+        case .accepted:
+            await store.readMaintenance()
+            // Green once the toilet shows it: one more change, or more days than before.
+            if let before, let now = store.filter.value {
+                isCounted = (now.numberOfChanges ?? 0) > (before.numberOfChanges ?? .max)
+                    || (now.daysUntilChange ?? 0) > (before.daysUntilChange ?? .max)
+            }
         case .stopped(let reason): message = reason
         case .unsure: message = Texts.unsure
         }

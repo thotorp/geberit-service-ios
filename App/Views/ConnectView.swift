@@ -32,6 +32,12 @@ struct ConnectView: View {
                 .padding(.top, 6)
             }
             Section { Toggle(tr("connect.auto"), isOn: $connectsByItself) }
+            Section {
+                Button { store.startDemo() } label: { Label(tr("tour.title"), systemImage: "play.circle") }
+                    .disabled(store.linkState == .connecting)
+            } footer: {
+                Text(tr("tour.note"))
+            }
             if !store.log.isEmpty {
                 Section { ShareLink(tr("log.share"), item: store.log.joined(separator: "\n")) }
             }

@@ -1,3 +1,14 @@
+New in 0.4.0:
+
+- The maintenance pages have a drawing at the top, and the filter change is explained step by step
+- A yellow box says what to do while something is going on, and a green one says when it is done
+- What cannot be used yet has a padlock, and the page says what has to be finished first
+- Lid calibration has a page of its own: when to use it, what is normal while it runs, and a button for when the lid has stopped. The lid position before and after the last calibration is kept on the phone, with the date
+- Cleaning the shower arm and the dryer arm takes fewer presses: what you do by hand no longer needs a button of its own
+- The remote control is ready sooner after you sit down: oscillation, odour extraction and seat heating for the visit are read first
+- The manuals have the same names as on Geberit's own front pages in ten languages, and in Norwegian the spare parts open at the right model
+- A demo, so the whole app can be tried without a toilet
+
 New in 0.3.4: **Connect automatically** is now a switch on the page Find the toilet, and it is off until you turn it on. In 0.3.3 the app always connected by itself when you came back, which was in the way when looking for the best signal.
 
 The toilet's clock can be wrong, and then so are the times in the fault log. The app now works out the difference itself when a new fault comes after a shower while you are connected, and corrects every time. Until then you can set the minutes, now also by typing them.

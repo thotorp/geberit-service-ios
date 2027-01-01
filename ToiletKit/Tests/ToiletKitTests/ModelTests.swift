@@ -25,6 +25,19 @@ final class ModelTests: XCTestCase {
         XCTAssertEqual(ToiletModel.allCases.filter { !$0.canConnect }, [.alba])
     }
 
+    func testValuesBehindAButtonAreReadFirst() {
+        XCTAssertEqual(ToiletModel.meraComfort.visitItems(mainRelease: 30), [
+            .oscillation, .odourExtraction, .seatTemperature, .waterTemperature, .analPosition, .analPressure,
+            .ladyPosition, .ladyPressure, .dryerTemperature, .dryerFanPower
+        ])
+        XCTAssertEqual(ToiletModel.alba.visitItems(mainRelease: 1), [])
+        for model in ToiletModel.allCases {
+            let items = model.visitItems(mainRelease: 30)
+            XCTAssertEqual(Set(items).count, items.count)
+            XCTAssertTrue(Set(items).isDisjoint(with: [.dryer, .systemFlush, .waterHeating]))
+        }
+    }
+
     func testWhatEachModelHas() {
         let comfort = ToiletModel.meraComfort.features(mainRelease: 30)
         XCTAssertTrue(comfort.isSuperset(of: [.lid, .light, .seatTemperature, .dryerFanPower, .twoArms, .descaling]))

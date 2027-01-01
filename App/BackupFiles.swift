@@ -12,7 +12,18 @@ struct BackupFile: Identifiable, Equatable {
 /// The backups, one file each, in the app's own folder on the phone.
 enum BackupFiles {
     static let automaticPrefix = "geberit-before-restore-"
-    private static var folder: URL { URL.documentsDirectory.appending(path: "Backups", directoryHint: .isDirectory) }
+    private static var isDemo = false
+    private static var folder: URL {
+        (isDemo ? URL.temporaryDirectory : URL.documentsDirectory).appending(path: "Backups", directoryHint: .isDirectory)
+    }
+
+    /// The backups of the demo are kept apart, and only as long as it lasts.
+    static func use(demo: Bool) -> [BackupFile] {
+        isDemo = true
+        try? FileManager.default.removeItem(at: folder)
+        isDemo = demo
+        return all()
+    }
 
     /// Newest first.
     static func all() -> [BackupFile] {

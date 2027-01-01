@@ -55,6 +55,8 @@ Settings, maintenance step by step, and the other pages:
   <a href="docs/screenshots/descaling.jpg"><img src="docs/screenshots/descaling.jpg" alt="Descaling step by step" width="200"></a>
   <a href="docs/screenshots/arm.jpg"><img src="docs/screenshots/arm.jpg" alt="Cleaning the shower arm and the dryer arm" width="200"></a>
   <a href="docs/screenshots/lid.jpg"><img src="docs/screenshots/lid.jpg" alt="Lid position" width="200"></a>
+  <a href="docs/screenshots/calibrate.jpg"><img src="docs/screenshots/calibrate.jpg" alt="Calibration of the lid" width="200"></a>
+  <a href="docs/screenshots/filter.jpg"><img src="docs/screenshots/filter.jpg" alt="Filter change step by step" width="200"></a>
   <a href="docs/screenshots/connect.jpg"><img src="docs/screenshots/connect.jpg" alt="Toilets in range" width="200"></a>
   <a href="docs/screenshots/backup.jpg"><img src="docs/screenshots/backup.jpg" alt="Backup of the settings" width="200"></a>
   <a href="docs/screenshots/log.jpg"><img src="docs/screenshots/log.jpg" alt="Log of faults and descalings, day by day" width="200"></a>
@@ -63,11 +65,15 @@ Settings, maintenance step by step, and the other pages:
 
 ## Features
 
+- **Demo**: see the whole app with an imagined toilet, from the page Find the toilet. Nothing is sent to
+  a real toilet
 - **Remote control**: starts the showers and the dryer while somebody is seated, stops them, and
   opens or closes the lid. Oscillation, odour extraction, seat heating, spray and temperatures can
   be changed for the visit in progress, without changing what is stored
 - **Maintenance**: descaling, filter change, cleaning or replacing the shower arm and the dryer
-  arm, position of the lid and the two arms, lid calibration, demonstration mode and statistics
+  arm, position of the lid and the two arms, lid calibration, demonstration mode and statistics.
+  Every page has a drawing, and says what to do while something is going on. What cannot be used yet
+  has a padlock. The lid position before and after the last calibration is kept on the phone
 - **Troubleshooting**: the faults the toilet has stored, with date, possible cause and measure, and
   a list to share. Common symptoms with things to check. A log of faults and descalings, day by day.
   New faults are marked until you have seen them. If the toilet's clock is wrong, the times can be
