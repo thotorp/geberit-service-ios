@@ -1,3 +1,5 @@
+New in 0.4.1: new drawings on the maintenance pages. The toilet now looks like the real one, both from the side and with the parts close up.
+
 New in 0.4.0:
 
 - The maintenance pages have a drawing at the top, and the filter change is explained step by step
